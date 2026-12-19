@@ -97,12 +97,12 @@
       box-shadow: 0 18px 40px rgba(41, 59, 59, 0.09);
     }
 
-    /* 純 CSS 繪製精緻 iPhone 邊框佔位器 */
+    /* 純 CSS 繪製精緻 iPhone 邊框（實機截圖比例 900x1955） */
     .iphone-frame {
       position: relative;
       width: 100%;
       max-width: 288px;
-      aspect-ratio: 9 / 19.5;
+      aspect-ratio: 900 / 1955;
       border-radius: 44px;
       padding: 10px;
       background: linear-gradient(145deg, #2b3033 0%, #14181a 48%, #262b2e 100%);
@@ -188,17 +188,18 @@
       background: radial-gradient(circle at 35% 35%, #2d445c 0%, #0b1118 65%);
     }
 
-    /* 底部 Home Indicator */
+    /* 底部 Home Indicator（實機截圖底部貼近 Tab Bar，採柔和低透明） */
     .iphone-home-bar {
       position: absolute;
-      bottom: 8px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 36%;
-      height: 4px;
+      width: 34%;
+      height: 3.5px;
       border-radius: 999px;
-      background: rgba(41, 59, 59, 0.28);
+      background: rgba(30, 44, 44, 0.20);
       z-index: 20;
+      pointer-events: none;
     }
 
     /* FAQ 原生 details 微互動 */
@@ -244,13 +245,6 @@
       background: rgba(153, 56, 46, 0.06);
       letter-spacing: 0.04em;
       font-weight: 700;
-    }
-
-    /* 直書裝飾文字（Hero 佔位器內） */
-    .writing-vertical {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      letter-spacing: 0.16em;
     }
 
     /* 尊重使用者「減少動態效果」偏好 */
@@ -413,7 +407,7 @@
             <div class="pointer-events-none absolute -inset-6 rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
 
             <!-- 浮動標籤 1（桌機顯示） -->
-            <div class="ink-card pointer-events-none absolute -left-24 top-20 z-30 hidden rounded-2xl px-4 py-3 shadow-soft xl:block">
+            <div class="ink-card pointer-events-none absolute -left-28 top-20 z-30 hidden rounded-2xl px-4 py-3 shadow-soft xl:block">
               <div class="flex items-center gap-2.5">
                 <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -421,84 +415,33 @@
                   </svg>
                 </span>
                 <div>
-                  <div class="text-[11px] font-medium text-muted">今日自動結算</div>
-                  <div class="text-sm font-semibold text-ink">+8,500 步 → <span class="text-gold">+950 修為</span></div>
+                  <div class="text-[11px] font-medium text-muted">今日自動結算（含地脈 +8%）</div>
+                  <div class="text-sm font-semibold text-ink">+8,500 步 → <span class="text-gold">+1,018 修為</span></div>
                 </div>
               </div>
             </div>
 
             <!-- 浮動標籤 2（桌機顯示） -->
-            <div class="ink-card pointer-events-none absolute -left-16 bottom-24 z-30 hidden rounded-2xl px-4 py-3 shadow-soft xl:block">
+            <div class="ink-card pointer-events-none absolute -left-20 bottom-24 z-30 hidden rounded-2xl px-4 py-3 shadow-soft xl:block">
               <div class="flex items-center gap-2.5">
                 <span class="seal-stamp h-8 w-8 rounded-md text-xs" aria-hidden="true">晉</span>
                 <div>
-                  <div class="text-[11px] font-medium text-muted">境界突破</div>
-                  <div class="text-sm font-semibold text-ink">築基一重 · 道基初成</div>
+                  <div class="text-[11px] font-medium text-muted">當前境界 · 完美練氣</div>
+                  <div class="text-sm font-semibold text-ink">練氣七重 · 靈脈漸成</div>
                 </div>
               </div>
             </div>
 
-            <!-- Hero iPhone 邊框佔位框 -->
-            <div class="iphone-frame iphone-frame-hero" role="img" aria-label="iPhone 修行首頁截圖佔位區，建議尺寸 1290 × 2796 px">
-              <div class="iphone-screen flex flex-col justify-between px-4 pb-6 pt-11">
+            <!-- Hero iPhone 實機畫面展示框 -->
+            <div class="iphone-frame iphone-frame-hero">
+              <div class="iphone-screen">
                 <div class="iphone-island" aria-hidden="true"></div>
-
-                <!--
-                  TODO: 替換為真實截圖時，請刪除下方 Placeholder 內容區塊，改用：
-                  <img src="screenshots/hero-home.png" alt="步行修仙修行首頁截圖" class="h-full w-full object-cover" />
-                -->
-
-                <!-- 頂部狀態與題字 -->
-                <div class="flex items-center justify-between px-1">
-                  <span class="text-[11px] font-semibold tracking-widest text-gold">修行</span>
-                  <span class="rounded-full border border-gold/25 bg-white/70 px-2 py-0.5 text-[10px] text-muted">1290 × 2796 px</span>
-                </div>
-
-                <!-- 中央水墨主視覺線框示意 -->
-                <div class="relative my-3 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-gold/35 bg-white/55 px-4 text-center">
-                  <div class="absolute left-3.5 top-4 writing-vertical text-xs font-semibold text-ink/70">築基一重</div>
-                  <div class="absolute right-3.5 top-4 seal-stamp rounded px-1 py-0.5 text-[9px]">道基</div>
-
-                  <div class="flex h-16 w-16 items-center justify-center rounded-full border border-gold/25 bg-paper shadow-inner">
-                    <svg class="h-7 w-7 text-gold/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <path d="m21 15-5-5L5 21"></path>
-                    </svg>
-                  </div>
-                  <p class="mt-3 text-xs font-semibold tracking-wide text-ink">Hero 實機截圖佔位</p>
-                  <p class="mt-1 text-[11px] leading-relaxed text-muted">
-                    修行首頁主視覺<br />
-                    水墨角色與今日修為
-                  </p>
-                  <span class="mt-3 rounded-md bg-ink/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium text-ink">
-                    建議：1290 × 2796 px
-                  </span>
-                </div>
-
-                <!-- 底部修為雙卡線框 -->
-                <div class="space-y-2.5">
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="rounded-xl border border-gold/15 bg-white/75 px-3 py-2">
-                      <div class="text-[10px] text-muted">今日步數</div>
-                      <div class="text-sm font-bold text-ink">8,500</div>
-                    </div>
-                    <div class="rounded-xl border border-gold/15 bg-white/75 px-3 py-2">
-                      <div class="text-[10px] text-muted">今日修為</div>
-                      <div class="text-sm font-bold text-gold">+950</div>
-                    </div>
-                  </div>
-                  <div class="rounded-xl border border-gold/15 bg-white/75 px-3 py-2">
-                    <div class="flex items-center justify-between text-[10px] text-muted">
-                      <span>築基進度</span>
-                      <span class="font-medium text-ink">68%</span>
-                    </div>
-                    <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-gold/15">
-                      <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-ink to-gold"></div>
-                    </div>
-                  </div>
-                </div>
-
+                <img
+                  src="screenshots/home.jpg"
+                  alt="《步行修仙》App 修行首頁實機畫面：練氣七重水墨角色主視覺、5,278 累積修為進度、今日 8,500 步與 +1,018 修為（含地脈溫養 +8%）"
+                  class="block h-full w-full object-cover object-top"
+                  loading="eager"
+                />
                 <div class="iphone-home-bar" aria-hidden="true"></div>
               </div>
             </div>
@@ -527,43 +470,15 @@
           <!-- 亮點一：自動追蹤步數 -->
           <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="flex justify-center lg:col-span-5">
-              <div class="iphone-frame" role="img" aria-label="修行首頁與 Apple 健康同步截圖佔位區，建議尺寸 1290 × 2796 px">
-                <div class="iphone-screen flex flex-col justify-between px-4 pb-6 pt-11">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
                   <div class="iphone-island" aria-hidden="true"></div>
-                  <!--
-                    TODO: 替換為「修行首頁」截圖：
-                    <img src="screenshots/feature-health-sync.png" alt="Apple 健康自動同步畫面" class="h-full w-full object-cover" />
-                  -->
-                  <div class="flex items-center justify-between px-1">
-                    <span class="text-[11px] font-semibold tracking-wider text-ink">修行首頁</span>
-                    <span class="rounded-full bg-emerald-700/10 px-2 py-0.5 text-[10px] font-medium text-emerald-800">健康已同步</span>
-                  </div>
-
-                  <div class="my-3 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-gold/35 bg-white/60 px-4 text-center">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/10 text-gold">
-                      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-                      </svg>
-                    </div>
-                    <p class="mt-3 text-xs font-semibold text-ink">截圖佔位：自動計步同步</p>
-                    <p class="mt-1 text-[11px] leading-relaxed text-muted">
-                      聚焦「今日步數 → 修為」<br />
-                      雙卡片與每日功課進度條
-                    </p>
-                    <span class="mt-3 rounded-md bg-ink/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium text-ink">
-                      1290 × 2796 px
-                    </span>
-                  </div>
-
-                  <div class="rounded-xl border border-gold/15 bg-white/75 p-3">
-                    <div class="flex items-center justify-between text-[10px] text-muted">
-                      <span>每日目標（6,000 步）</span>
-                      <span class="font-semibold text-gold">已達成 +100</span>
-                    </div>
-                    <div class="mt-2 h-1.5 w-full rounded-full bg-gold/15">
-                      <div class="h-full w-full rounded-full bg-gold"></div>
-                    </div>
-                  </div>
+                  <img
+                    src="screenshots/journey.jpg"
+                    alt="《步行修仙》App 歷練修行日誌實機畫面：日／週／月／年可捲動步數圖表、每日目標虛線、累積 47,100 步與 5,278 修為"
+                    class="block h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
                   <div class="iphone-home-bar" aria-hidden="true"></div>
                 </div>
               </div>
@@ -582,10 +497,16 @@
                 串接 Apple 健康自動計步，免開畫面也能算。通勤散步全入帳，輕鬆存修為！
               </p>
               <div class="ink-card mx-auto mt-7 max-w-lg rounded-2xl p-4 text-left lg:mx-0">
-                <div class="text-xs font-semibold tracking-wide text-gold">建議搭配畫面</div>
-                <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                  「修行首頁」實機截圖：聚焦中央「今日步數 → 今日修為」雙卡片、每日功課進度條與「Apple 健康已同步」提示，傳達零操作負擔與省電安心感。
-                </p>
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/12 text-gold">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p class="text-sm leading-relaxed text-ink/90">
+                    支援 iPhone 與 Apple Watch 合併計步 · 依日自動對帳不重複灌水，提供日／週／月／年可滑動圖表隨時回顧進步。
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -605,48 +526,29 @@
                 從凡人練氣一路突破金丹元嬰！完成趣味試煉、煉丹拿稱號，休息日也不倒扣境界。
               </p>
               <div class="ink-card mx-auto mt-7 max-w-lg rounded-2xl p-4 text-left lg:mx-0">
-                <div class="text-xs font-semibold tracking-wide text-gold">建議搭配畫面</div>
-                <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                  雙畫面重疊構圖：前景為「渡劫突破」墨色法陣與星芒動畫彈窗（築基一重・道基初成），背景微露「仙途境界圖鑑」進度與煉丹房護心丹徽章。
-                </p>
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/12 text-gold">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p class="text-sm leading-relaxed text-ink/90">
+                    112 階凡仙境界與雙軌試煉 · 搭配 77 項功業成就與榮譽稱號收藏，休息日不扣修為、不掉境界。
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="order-1 flex justify-center lg:order-2 lg:col-span-5">
-              <div class="iphone-frame" role="img" aria-label="渡劫突破與仙途境界圖鑑截圖佔位區，建議尺寸 1290 × 2796 px">
-                <div class="iphone-screen flex flex-col justify-between px-4 pb-6 pt-11">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
                   <div class="iphone-island" aria-hidden="true"></div>
-                  <!--
-                    TODO: 替換為「突破動畫／境界圖鑑」截圖：
-                    <img src="screenshots/feature-breakthrough.png" alt="渡劫突破演出與境界圖鑑" class="h-full w-full object-cover" />
-                  -->
-                  <div class="flex items-center justify-between px-1">
-                    <span class="text-[11px] font-semibold tracking-wider text-ink">仙途 · 突破</span>
-                    <span class="seal-stamp rounded px-1.5 py-0.5 text-[9px]">渡劫</span>
-                  </div>
-
-                  <div class="my-3 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-gold/35 bg-white/60 px-4 text-center">
-                    <div class="relative flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-gold/50 bg-paper">
-                      <div class="flex h-11 w-11 items-center justify-center rounded-full bg-ink/5 text-ink">
-                        <svg class="h-5 w-5 text-cinnabar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                      </div>
-                    </div>
-                    <p class="mt-3 text-xs font-semibold text-ink">截圖佔位：渡劫突破演出</p>
-                    <p class="mt-1 text-[11px] leading-relaxed text-muted">
-                      墨色法陣與境界圖鑑<br />
-                      煉丹房與榮譽稱號徽章
-                    </p>
-                    <span class="mt-3 rounded-md bg-ink/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium text-ink">
-                      1290 × 2796 px
-                    </span>
-                  </div>
-
-                  <div class="flex items-center justify-between rounded-xl border border-gold/15 bg-white/75 px-3 py-2 text-[10px]">
-                    <span class="text-muted">護心丹 ×2</span>
-                    <span class="font-semibold text-ink">無懲罰 · 不倒扣</span>
-                  </div>
+                  <img
+                    src="screenshots/realms.jpg"
+                    alt="《步行修仙》App 仙途境界圖鑑實機畫面：練氣七重、榮譽稱號、77 項功業成就與漸進式雲霧揭露境界表"
+                    class="block h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
                   <div class="iphone-home-bar" aria-hidden="true"></div>
                 </div>
               </div>
@@ -656,43 +558,15 @@
           <!-- 亮點三：地圖探索 -->
           <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="flex justify-center lg:col-span-5">
-              <div class="iphone-frame" role="img" aria-label="山河圖水墨迷霧探索截圖佔位區，建議尺寸 1290 × 2796 px">
-                <div class="iphone-screen flex flex-col justify-between px-4 pb-6 pt-11">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
                   <div class="iphone-island" aria-hidden="true"></div>
-                  <!--
-                    TODO: 替換為「山河圖迷霧探索」截圖：
-                    <img src="screenshots/feature-shanhe-map.png" alt="山河圖迷霧探索地圖" class="h-full w-full object-cover" />
-                  -->
-                  <div class="flex items-center justify-between px-1">
-                    <span class="text-[11px] font-semibold tracking-wider text-ink">山河圖</span>
-                    <span class="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-medium text-ink">神識 9m</span>
-                  </div>
-
-                  <div class="relative my-3 flex flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-gold/35 bg-[#E7E2D4] px-4 text-center">
-                    <!-- 極淡等高線感裝飾 -->
-                    <div class="pointer-events-none absolute -left-8 -top-6 h-28 w-28 rounded-full border border-ink/10" aria-hidden="true"></div>
-                    <div class="pointer-events-none absolute -bottom-8 -right-6 h-32 w-32 rounded-full bg-white/45 blur-xl" aria-hidden="true"></div>
-                    <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/85 text-gold shadow-sm">
-                      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-                        <line x1="9" y1="3" x2="9" y2="18"></line>
-                        <line x1="15" y1="6" x2="15" y2="21"></line>
-                      </svg>
-                    </div>
-                    <p class="relative mt-3 text-xs font-semibold text-ink">截圖佔位：山河圖開霧</p>
-                    <p class="relative mt-1 text-[11px] leading-relaxed text-muted">
-                      水墨雲霧街道與探索評級<br />
-                      可疊加山河卷軸分享圖卡
-                    </p>
-                    <span class="relative mt-3 rounded-md bg-white/80 px-2.5 py-1 font-mono text-[10px] font-medium text-ink shadow-sm">
-                      1290 × 2796 px
-                    </span>
-                  </div>
-
-                  <div class="flex items-center justify-between rounded-xl border border-gold/15 bg-white/80 px-3 py-2 text-[10px]">
-                    <span class="text-muted">探索評級：初窺門徑</span>
-                    <span class="font-semibold text-gold">已點亮足跡</span>
-                  </div>
+                  <img
+                    src="screenshots/shanhe.jpg"
+                    alt="《步行修仙》App 山河圖實機畫面：大安森林公園周邊水墨雲霧開圖、大安青木洞府、勝境標記與地脈 +8% 加成"
+                    class="block h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
                   <div class="iphone-home-bar" aria-hidden="true"></div>
                 </div>
               </div>
@@ -711,10 +585,16 @@
                 把真實街道變成水墨探索地圖！雙腳走到哪迷霧就散到哪，境界越高照亮範圍越大。
               </p>
               <div class="ink-card mx-auto mt-7 max-w-lg rounded-2xl p-4 text-left lg:mx-0">
-                <div class="text-xs font-semibold tracking-wide text-gold">建議搭配畫面</div>
-                <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                  滿版「山河圖」實機畫面：城市街道覆蓋水墨雲霧，已走過街區撥雲見日並顯示神識半徑與探索評級；側邊可搭配「水墨山河卷軸分享圖卡」縮圖。
-                </p>
+                <div class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/12 text-gold">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p class="text-sm leading-relaxed text-ink/90">
+                    境界越高神識半徑越廣（3m–33m）· 探索城市勝境與本命洞府，還能一鍵匯出水墨山河卷軸分享旅程。
+                  </p>
+                </div>
               </div>
             </div>
           </div>
