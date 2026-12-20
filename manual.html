@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>官方使用手冊（v1.1.0）— 步行修仙｜以步為修，以日為功</title>
+  <meta name="description" content="《步行修仙》iOS App（v1.1.0）官方繁體中文使用手冊：快速開始與權限設定、五大分頁導覽、三段步數轉修為、112 階凡仙境界、試煉與稱號、煉丹房、山河圖迷霧與動態島、單機週報、加密備份與太虛萬界圖完整說明。" />
+  <meta name="theme-color" content="#F5F0E3" />
+
+  <!-- Open Graph / 社群分享預覽 -->
+  <meta property="og:title" content="《步行修仙》官方使用手冊（v1.1.0）" />
+  <meta property="og:description" content="以步為修，以日為功。完整收錄五大分頁操作教學、112 階境界與試煉表、煉丹房、山河圖洞天福地、加密備份與常見問題。" />
+  <meta property="og:type" content="article" />
+
+  <!-- 漸進式載入 Noto Sans TC（離線時平滑回退至系統無襯線字體） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F0E3',
+            'paper-light': '#FBF8F1',
+            ink: '#293B3B',
+            'ink-deep': '#1E2C2C',
+            gold: '#855C1F',
+            'gold-light': '#A97A32',
+            cinnabar: '#99382E',
+            muted: '#5B6661',
+          },
+          fontFamily: {
+            sans: [
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang TC"',
+              '"Noto Sans TC"',
+              '"Helvetica Neue"',
+              'Arial',
+              'sans-serif',
+            ],
+          },
+          boxShadow: {
+            soft: '0 12px 32px rgba(41, 59, 59, 0.06)',
+            'soft-hover': '0 18px 40px rgba(41, 59, 59, 0.10)',
+            device: '0 28px 60px -16px rgba(30, 44, 44, 0.28), 0 8px 20px -8px rgba(30, 44, 44, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F5F0E3;
+      --paper-light: #FBF8F1;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(133, 92, 31, 0.16);
+      --ink: #293B3B;
+      --ink-deep: #1E2C2C;
+      --gold: #855C1F;
+      --cinnabar: #99382E;
+      --muted: #5B6661;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(133, 92, 31, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(41, 59, 59, 0.05) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(133, 92, 31, 0.05) 0%, transparent 48%);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* 避開 sticky header 遮擋標題 */
+    section[id],
+    div[id],
+    details[id] {
+      scroll-margin-top: 88px;
+    }
+
+    /* 宣紙玻璃卡片 */
+    .ink-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 240ms ease;
+    }
+
+    /* 水墨小印章 */
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #99382E;
+      color: #99382E;
+      background: rgba(153, 56, 46, 0.06);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    /* 提示框 */
+    .callout {
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      line-height: 1.72;
+    }
+    .callout-health {
+      background: rgba(41, 59, 59, 0.055);
+      border: 1px solid rgba(41, 59, 59, 0.14);
+      border-left: 3.5px solid #293B3B;
+    }
+    .callout-tip {
+      background: rgba(133, 92, 31, 0.065);
+      border: 1px solid rgba(133, 92, 31, 0.20);
+      border-left: 3.5px solid #855C1F;
+    }
+    .callout-warn {
+      background: rgba(153, 56, 46, 0.055);
+      border: 1px solid rgba(153, 56, 46, 0.22);
+      border-left: 3.5px solid #99382E;
+    }
+
+    /* 說明書表格 */
+    .manual-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(133, 92, 31, 0.18);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.70);
+      -webkit-overflow-scrolling: touch;
+    }
+    .manual-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      line-height: 1.62;
+      min-width: 520px;
+    }
+    .manual-table.compact {
+      min-width: 360px;
+    }
+    .manual-table.wide {
+      min-width: 680px;
+    }
+    .manual-table thead th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink-deep);
+      background: rgba(245, 240, 227, 0.88);
+      border-bottom: 1px solid rgba(133, 92, 31, 0.20);
+      padding: 0.72rem 0.9rem;
+      white-space: nowrap;
+    }
+    .manual-table tbody td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid rgba(133, 92, 31, 0.10);
+      vertical-align: top;
+      color: rgba(41, 59, 59, 0.92);
+    }
+    .manual-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .manual-table tbody tr:hover {
+      background: rgba(245, 240, 227, 0.45);
+    }
+    .manual-table th.num,
+    .manual-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 純 CSS 繪製精緻 iPhone 邊框（實機截圖比例 900x1955） */
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 248px;
+      aspect-ratio: 900 / 1955;
+      border-radius: 38px;
+      padding: 8px;
+      background: linear-gradient(145deg, #2b3033 0%, #14181a 48%, #262b2e 100%);
+      box-shadow:
+        0 24px 48px -16px rgba(30, 44, 44, 0.28),
+        0 6px 16px -6px rgba(30, 44, 44, 0.14),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+        inset 0 0 0 3px rgba(0, 0, 0, 0.45);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .iphone-frame:hover {
+      transform: translateY(-3px);
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FBF8F1 0%, #F2EBDA 100%);
+      border: 1px solid rgba(41, 59, 59, 0.08);
+    }
+    .iphone-island {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 20px;
+      border-radius: 999px;
+      background: #0d0f11;
+      z-index: 20;
+    }
+    .iphone-home-bar {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(30, 44, 44, 0.20);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* 截圖占位卡 */
+    .screenshot-placeholder {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(251, 248, 241, 0.9),
+        rgba(251, 248, 241, 0.9) 12px,
+        rgba(133, 92, 31, 0.03) 12px,
+        rgba(133, 92, 31, 0.03) 24px
+      );
+      border: 1.5px dashed rgba(133, 92, 31, 0.34);
+      border-radius: 1rem;
+      padding: 1rem 1.2rem;
+    }
+
+    /* 側邊目錄作用中樣式 */
+    .toc-link {
+      border-left: 2px solid transparent;
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .toc-link:hover {
+      color: var(--ink);
+      background: rgba(133, 92, 31, 0.07);
+    }
+    .toc-link.is-active {
+      color: var(--gold);
+      background: rgba(133, 92, 31, 0.10);
+      border-left-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* FAQ 與手機目錄原生 details */
+    details.faq-item summary,
+    details.toc-mobile summary {
+      list-style: none;
+    }
+    details.faq-item summary::-webkit-details-marker,
+    details.toc-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item .faq-chevron,
+    details.toc-mobile .faq-chevron {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details.faq-item[open] .faq-chevron,
+    details.toc-mobile[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    details.faq-item[open] {
+      border-color: rgba(133, 92, 31, 0.30);
+      background: rgba(255, 255, 255, 0.90);
+    }
+
+    /* 章節標題數字徽章 */
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.1rem;
+      height: 2.1rem;
+      padding: 0 0.55rem;
+      border-radius: 0.65rem;
+      background: rgba(133, 92, 31, 0.12);
+      border: 1px solid rgba(133, 92, 31, 0.24);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* 尊重使用者「減少動態效果」偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* 友善列印樣式 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      header, aside, #back-to-top, #manual-search-box, .no-print {
+        display: none !important;
+      }
+      main .lg\:col-span-9 {
+        grid-column: span 12 / span 12 !important;
+      }
+      .ink-card {
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        break-inside: avoid;
+      }
+      section.chapter-section {
+        break-inside: auto;
+        page-break-before: auto;
+      }
+      details.faq-item {
+        border: 1px solid #D1D5DB !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-gold/20 selection:text-ink-deep">
+
+  <!-- ===================================================================
+       頂部固定導覽列
+       =================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-gold/15 bg-paper/85 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8" aria-label="主導覽列">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="seal-stamp h-8 w-8 rounded-md text-sm transition-transform group-hover:scale-105" aria-hidden="true">修</span>
+          <span class="text-lg font-semibold tracking-wider text-ink">步行修仙</span>
+        </a>
+        <span class="hidden rounded-full border border-gold/25 bg-white/70 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-gold sm:inline-flex">
+          使用手冊 v1.1.0
+        </span>
+      </div>
+
+      <!-- 桌機導覽連結 -->
+      <div class="hidden items-center gap-7 md:flex">
+        <a href="index.html" class="text-sm font-medium text-muted transition-colors hover:text-ink">返回官網</a>
+        <a href="#ch1" class="text-sm font-medium text-muted transition-colors hover:text-ink">快速開始</a>
+        <a href="#ch7" class="text-sm font-medium text-muted transition-colors hover:text-ink">山河圖</a>
+        <a href="#ch12" class="text-sm font-medium text-muted transition-colors hover:text-ink">常見問題</a>
+        <a
+          href="index.html#download"
+          class="inline-flex items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper-light shadow-sm transition-all hover:-translate-y-0.5 hover:bg-ink-deep hover:shadow-md"
+        >
+          免費下載
+        </a>
+      </div>
+
+      <!-- 手機版漢堡選單按鈕 -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex items-center justify-center rounded-lg border border-gold/20 bg-white/60 p-2 text-ink transition-colors hover:bg-white md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="開啟選單"
+      >
+        <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 手機版收合選單 -->
+    <div id="mobile-menu" class="hidden border-t border-gold/15 bg-paper/95 backdrop-blur-md md:hidden">
+      <div class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
+        <a href="index.html" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">返回官網</a>
+        <a href="#ch1" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">1. 快速開始與權限設定</a>
+        <a href="#ch3" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">3. 步數轉修為與地脈加成</a>
+        <a href="#ch4" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">4. 112 階凡仙境界與輪迴</a>
+        <a href="#ch6" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">6. 行囊、煉丹房與護心丹</a>
+        <a href="#ch7" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">7. 山河圖與動態島</a>
+        <a href="#ch10" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">10. 加密備份與 iCloud 同步</a>
+        <a href="#ch11" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">11. 太虛萬界圖買斷說明</a>
+        <a href="#ch12" class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold/10">12. 常見問題 FAQ</a>
+        <a href="index.html#download" class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-paper-light transition-colors hover:bg-ink-deep">
+          免費下載《步行修仙》
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="top">
+    <!-- ===================================================================
+         Hero 封面區
+         =================================================================== -->
+    <section class="relative overflow-hidden border-b border-gold/15 px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16">
+      <!-- 極淡山水弧線背景裝飾 -->
+      <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full text-ink/[0.035]" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0,192 C240,120 420,220 680,150 C960,76 1180,180 1440,118 L1440,260 L0,260 Z"></path>
+        <path fill="currentColor" opacity="0.7" d="M0,220 C290,175 560,235 840,190 C1110,148 1280,210 1440,170 L1440,260 L0,260 Z"></path>
+      </svg>
+
+      <div class="relative mx-auto max-w-6xl">
+        <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/75 px-3.5 py-1.5 text-xs font-medium tracking-wider text-gold shadow-sm">
+              <span class="h-1.5 w-1.5 rounded-full bg-cinnabar" aria-hidden="true"></span>
+              官方使用手冊 · App v1.1.0 · iOS 18.0+
+            </div>
+            <h1 class="mt-5 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-[2.65rem]">
+              《步行修仙》官方使用手冊
+            </h1>
+            <p class="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+              <strong class="font-semibold text-gold">以步為修，以日為功。</strong>
+              把每一天的尋常步履，化作一段溫和長久、只屬於自己的修行旅程。
+            </p>
+          </div>
+
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-white/75 px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white"
+            >
+              <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+              </svg>
+              返回官方網站
+            </a>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-white/75 px-4 py-2 text-xs font-semibold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white"
+            >
+              <svg class="h-3.5 w-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              列印／另存 PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- 資訊摘要格 -->
+        <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="ink-card rounded-2xl px-4 py-3.5 shadow-soft">
+            <div class="text-[11px] font-semibold tracking-wider text-muted">適用版本與裝置</div>
+            <div class="mt-1 text-sm font-semibold text-ink">v1.1.0 · iPhone（iOS 18.0+）</div>
+          </div>
+          <div class="ink-card rounded-2xl px-4 py-3.5 shadow-soft">
+            <div class="text-[11px] font-semibold tracking-wider text-muted">語言</div>
+            <div class="mt-1 text-sm font-semibold text-ink">繁體中文</div>
+          </div>
+          <div class="ink-card rounded-2xl px-4 py-3.5 shadow-soft">
+            <div class="text-[11px] font-semibold tracking-wider text-muted">產品理念</div>
+            <div class="mt-1 text-sm font-semibold text-ink">離線優先 · 免帳號 · 無廣告 · 無訂閱</div>
+          </div>
+          <div class="ink-card rounded-2xl px-4 py-3.5 shadow-soft">
+            <div class="text-[11px] font-semibold tracking-wider text-muted">聯絡信箱</div>
+            <div class="mt-1 truncate text-sm font-semibold">
+              <a href="mailto:teamlevelup.levelift@gmail.com" class="text-gold underline decoration-gold/30 underline-offset-2 hover:text-ink">
+                teamlevelup.levelift@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 健康聲明提示 -->
+        <div class="callout callout-health mt-5 flex items-start gap-3">
+          <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </span>
+          <p class="m-0 text-sm leading-relaxed text-ink/90">
+            <strong class="font-semibold text-ink">健康提醒：</strong>《步行修仙》是一款協助紀錄日常步行、培養規律散步習慣的趣味生活應用，<strong class="font-semibold text-ink">並非醫療器材</strong>，不提供醫療診斷、治療或運動處方。請依自身體能與身體狀況調整每日步數目標，適度休息也是修行的一部分。
+          </p>
+        </div>
+
+        <!-- 站內關鍵字快速搜尋 -->
+        <div id="manual-search-box" class="no-print mt-5">
+          <div class="relative max-w-2xl">
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="manual-search-input"
+              type="search"
+              placeholder="搜尋手冊內容（例：護心丹、育靈露、輪迴、動態島、iCloud、太虛萬界圖…）"
+              aria-label="搜尋手冊內容"
+              class="w-full rounded-2xl border border-gold/25 bg-white/85 py-3 pl-11 pr-20 text-sm text-ink placeholder:text-muted/75 shadow-sm transition-all focus:border-gold/55 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/15"
+            />
+            <button
+              id="manual-search-clear"
+              type="button"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-lg bg-gold/10 px-2.5 py-1 text-xs font-medium text-gold hover:bg-gold/20"
+            >
+              清除
+            </button>
+          </div>
+          <div id="manual-search-results" class="hidden ink-card mt-3 max-w-2xl rounded-2xl p-3 shadow-soft" role="region" aria-live="polite" aria-label="搜尋結果"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         雙欄說明書主體（桌機左側固定目錄 + 右側 12 章正文）
+         =================================================================== -->
+    <main class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+
+        <!-- 左側固定目錄（桌機版） -->
+        <aside class="hidden lg:col-span-3 lg:block" aria-label="章節目錄">
+          <div class="sticky top-24 space-y-5">
+            <div class="ink-card rounded-2xl p-4 shadow-soft">
+              <div class="mb-3 flex items-center gap-2 border-b border-gold/15 pb-2.5">
+                <span class="seal-stamp h-5 w-5 rounded text-[10px]" aria-hidden="true">錄</span>
+                <span class="text-xs font-bold tracking-[0.16em] text-ink">章節目錄</span>
+              </div>
+              <nav class="space-y-0.5 text-[13px] text-muted" id="sidebar-toc">
+                <a href="#ch1" class="toc-link block rounded-r-lg px-2.5 py-1.5">1. 快速開始與權限設定</a>
+                <a href="#ch2" class="toc-link block rounded-r-lg px-2.5 py-1.5">2. 五大分頁總覽與導覽</a>
+                <a href="#ch3" class="toc-link block rounded-r-lg px-2.5 py-1.5">3. 步數轉修為與地脈加成</a>
+                <a href="#ch4" class="toc-link block rounded-r-lg px-2.5 py-1.5">4. 112 階境界與輪迴轉世</a>
+                <a href="#ch5" class="toc-link block rounded-r-lg px-2.5 py-1.5">5. 試煉、稱號與功業成就</a>
+                <a href="#ch6" class="toc-link block rounded-r-lg px-2.5 py-1.5">6. 行囊、煉丹房與護心丹</a>
+                <a href="#ch7" class="toc-link block rounded-r-lg px-2.5 py-1.5">7. 山河圖、洞天福地與動態島</a>
+                <a href="#ch8" class="toc-link block rounded-r-lg px-2.5 py-1.5">8. 主角形象客製化</a>
+                <a href="#ch9" class="toc-link block rounded-r-lg px-2.5 py-1.5">9. 單機週報、札記與分享</a>
+                <a href="#ch10" class="toc-link block rounded-r-lg px-2.5 py-1.5">10. 加密備份與 iCloud 同步</a>
+                <a href="#ch11" class="toc-link block rounded-r-lg px-2.5 py-1.5">11. 太虛萬界圖買斷說明</a>
+                <a href="#ch12" class="toc-link block rounded-r-lg px-2.5 py-1.5">12. 常見問題 FAQ</a>
+              </nav>
+            </div>
+
+            <div class="ink-card rounded-2xl p-4 text-xs text-muted shadow-soft">
+              <div class="font-semibold tracking-wider text-ink">政策與支援</div>
+              <ul class="mt-2.5 space-y-2">
+                <li>
+                  <a href="https://johnke64.github.io/walkingcultivation-privacy/" target="_blank" rel="noopener noreferrer" class="hover:text-gold underline decoration-gold/25 underline-offset-2">
+                    隱私權政策（繁中／EN）
+                  </a>
+                </li>
+                <li>
+                  <a href="https://johnke64.github.io/walkingcultivation-terms/" target="_blank" rel="noopener noreferrer" class="hover:text-gold underline decoration-gold/25 underline-offset-2">
+                    服務條款（繁中／EN）
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:teamlevelup.levelift@gmail.com" class="hover:text-gold underline decoration-gold/25 underline-offset-2">
+                    問題回報與建議
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 右側正文（12 章完整內容） -->
+        <div class="min-w-0 space-y-8 lg:col-span-9">
+
+          <!-- 手機版可收合目錄 -->
+          <details id="toc-mobile" class="toc-mobile ink-card rounded-2xl shadow-soft lg:hidden no-print">
+            <summary class="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-semibold text-ink">
+              <span class="flex items-center gap-2">
+                <span class="seal-stamp h-5 w-5 rounded text-[10px]" aria-hidden="true">錄</span>
+                展開章節目錄（共 12 章）
+              </span>
+              <svg class="faq-chevron h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="grid gap-1 border-t border-gold/15 px-4 pb-4 pt-3 text-sm sm:grid-cols-2">
+              <a href="#ch1" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">1. 快速開始與權限設定</a>
+              <a href="#ch2" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">2. 五大分頁總覽與操作導覽</a>
+              <a href="#ch3" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">3. 三段步數轉修為與地脈靈韻加成</a>
+              <a href="#ch4" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">4. 112 階凡仙境界與輪迴轉世</a>
+              <a href="#ch5" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">5. 天道／養氣試煉、榮譽稱號與功業成就</a>
+              <a href="#ch6" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">6. 行囊、煉丹房與護心丹</a>
+              <a href="#ch7" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">7. 山河圖迷霧探索、洞天福地與動態島</a>
+              <a href="#ch8" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">8. 主角形象客製化</a>
+              <a href="#ch9" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">9. 單機週報、道心札記與 AI 分享</a>
+              <a href="#ch10" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">10. 端對端加密備份與 iCloud 同步</a>
+              <a href="#ch11" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">11. 「太虛萬界圖」一次買斷說明</a>
+              <a href="#ch12" class="rounded-lg px-2.5 py-1.5 text-muted hover:bg-gold/10 hover:text-ink">12. 常見問題 FAQ</a>
+            </div>
+          </details>
+
+          <!-- ===============================================================
+               第 1 章：快速開始與權限設定
+               =============================================================== -->
+          <section id="ch1" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">01</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">快速開始與權限設定</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              第一次開啟《步行修仙》時，只需跟著簡短的三頁引導完成授權，就能踏出仙途的第一步。App 不需要註冊帳號，也不用配戴額外手環，只要使用 iPhone 或 Apple Watch 已寫入「Apple 健康」的步數即可開始修行。
+            </p>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">1.1 首次開啟三頁引導流程</h3>
+            <ol class="mt-3 space-y-3 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-decimal marker:font-semibold marker:text-gold">
+              <li>
+                <strong class="font-semibold text-ink">第 1 頁「步行修仙」：</strong>簡介步數如何化為修為（12,000 步內每 10 步凝聚 1 修為，之後邊際遞減至 24,000 步上限）、每日達標 +100 修為與七日勤修，以及「小境界自動晉升、大境界步行試煉突破」的節奏。點選 <strong class="font-semibold text-ink">「下一步」</strong> 繼續。
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">第 2 頁「順應身心 · 尊重隱私」：</strong>說明 App 僅讀取 Apple 健康步數、從授權當天起開始計步、不溯及過往歷史步數，且休息日不扣修為、不降境界。點選 <strong class="font-semibold text-ink">「下一步」</strong> 繼續。
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">第 3 頁「開啟你的仙途」：</strong>
+                <ul class="mt-2 space-y-2 pl-4 list-disc marker:text-gold/70">
+                  <li>
+                    <strong class="font-semibold text-ink">如果您是換機或重新安裝的老朋友：</strong>若先前曾開啟 iCloud 同步，畫面會自動出現 <strong class="font-semibold text-ink">「偵測到 iCloud 雲端修行紀錄」</strong> 卡片，顯示先前的境界、修為、山河格數與備份時間。點擊 <strong class="font-semibold text-ink">「從 iCloud 恢復修行與山河圖」</strong>，即可直接接續過往旅程。（跨裝置自動解密需先於兩台 iPhone 登入同一 Apple 帳號並開啟 iCloud 鑰匙圈，詳見第 10 章。）
+                  </li>
+                  <li>
+                    <strong class="font-semibold text-ink">展開正式修行：</strong>點擊 <strong class="font-semibold text-ink">「授權 Apple 健康並開始修行」</strong>，並在系統健康授權視窗中開啟「步數」讀取權限。首次完成授權並進入正式模式後，系統會貼心致贈 <strong class="font-semibold text-gold">護心丹 ×2</strong>（直接存入「行囊與煉丹」中，作為日後試煉的護持儲備）。
+                  </li>
+                  <li>
+                    <strong class="font-semibold text-ink">想先逛逛看看：</strong>點擊 <strong class="font-semibold text-ink">「先以示範模式瀏覽（不計入正式修為）」</strong>，即可使用隔離的示範資料體驗首頁、山河圖（台北大安森林公園環園步道模擬漫步）、歷練圖表與仙途圖鑑。隨時可於 <strong class="font-semibold text-ink">「設定」</strong> 點擊 <strong class="font-semibold text-ink">「切換為 Apple 健康正式修行」</strong>，或點「重新查看引導」轉為正式修行。
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <!-- 截圖占位：IMG-01 -->
+            <div class="screenshot-placeholder mt-6">
+              <!-- TODO: 替換為實機截圖 IMG-01（例如 screenshots/onboarding.jpg） -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-01</span>
+                <span class="text-ink">首次啟動三頁引導畫面與「偵測到 iCloud 雲端修行紀錄」恢復卡片</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：第 3 頁的「授權 Apple 健康並開始修行」、「先以示範模式瀏覽（不計入正式修為）」與「從 iCloud 恢復修行與山河圖」按鈕位置（iPhone 直式截圖）
+              </p>
+            </div>
+
+            <div class="callout callout-tip mt-5">
+              <strong class="font-semibold text-gold">小提醒：</strong>若授權後首頁暫時讀不到步數，可點擊畫面提示的 <strong class="font-semibold text-ink">「前往系統設定檢查健康權限」</strong>，確認已開啟步數讀取；之後隨時也能在「設定 ＞ 修行與資料 ＞ 重新查看引導」重新閱讀這三頁介紹。
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">1.2 授權當天步數與固定修行時區</h3>
+            <ul class="mt-3 space-y-2.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li>
+                <strong class="font-semibold text-ink">授權當天從頭算起：</strong>即使您是在下午或晚上才完成授權，<strong class="font-semibold text-ink">授權當天從 00:00 起已走的步數都會完整計入</strong>第一天修為；授權日<strong class="font-semibold text-ink">之前</strong>的歷史步數則<strong class="font-semibold text-ink">不計入修為</strong>，避免一開局就連跳數個境界（但您仍可在「歷練」分頁回顧過去的健康步數紀錄）。
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">固定修行時區：</strong>首次建立修行檔案時，系統會以當下 iPhone 所在時區作為固定的「修行時區」，用來判定每日結算日界線、每週週報（週一至週日）以及每月煉丹次數重置。目前設定頁尚未提供手動更換時區的選項，旅行跨時區時仍會依原定時區保持一致的日界線，避免同一天重複計算。
+              </li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">1.3 四項系統權限設定總表</h3>
+            <p class="mt-2 text-sm text-muted">《步行修仙》只請求功能真正需要的權限，您可以依使用需求自由決定開啟哪些項目：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table wide">
+                <thead>
+                  <tr>
+                    <th>權限項目</th>
+                    <th>用途說明</th>
+                    <th>是否必要</th>
+                    <th>iPhone 調整路徑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-semibold text-ink whitespace-nowrap">Apple 健康<br /><span class="text-xs font-normal text-muted">（步數讀取）</span></td>
+                    <td>讀取 iPhone 與 Apple Watch 經系統合併去重後的每日與分時步數；<strong class="font-semibold text-ink">絕不寫入或修改健康資料庫</strong></td>
+                    <td class="whitespace-nowrap"><span class="rounded-full bg-cinnabar/10 px-2.5 py-0.5 text-xs font-semibold text-cinnabar">正式修行必要</span></td>
+                    <td>系統「設定」＞「隱私權與安全性」＞「健康」＞「步行修仙」＞開啟「步數」讀取</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink whitespace-nowrap">定位服務<br /><span class="text-xs font-normal text-muted">（使用 App 期間）</span></td>
+                    <td>僅在「山河圖」手動點擊「開始雲遊開圖」（或已啟封太虛萬界圖並主動開啟自動雲遊）時，用於點亮沿途迷霧、歸納所在行政區與搜尋附近勝境</td>
+                    <td class="whitespace-nowrap"><span class="rounded-full bg-gold/12 px-2.5 py-0.5 text-xs font-semibold text-gold">使用山河圖時</span></td>
+                    <td>系統「設定」＞「隱私權與安全性」＞「定位服務」＞「步行修仙」＞選擇「使用 App 期間」</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink whitespace-nowrap">動作與健身</td>
+                    <td>在山河圖進行「地脈溫養」時，協助驗證是否為真實步行狀態，避免室內定位飄移或慢速乘車誤計（若未開啟，系統仍會改以較嚴格的移動速度與距離條件防護）</td>
+                    <td class="whitespace-nowrap"><span class="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink">建議開啟</span></td>
+                    <td>系統「設定」＞「隱私權與安全性」＞「動作與健身」＞開啟「步行修仙」</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink whitespace-nowrap">通知</td>
+                    <td>當您在 App 內開啟「溫和修行提醒」後，每天固定於 <strong class="font-semibold text-ink">20:00</strong> 發送一則鼓勵式本地提醒</td>
+                    <td class="whitespace-nowrap"><span class="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs font-medium text-muted">選用（預設關閉）</span></td>
+                    <td>系統「設定」＞「通知」＞「步行修仙」</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 截圖占位：IMG-02 -->
+            <div class="screenshot-placeholder mt-6">
+              <!-- TODO: 替換為實機截圖 IMG-02 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-02</span>
+                <span class="text-ink">Apple 健康權限引導卡片與設定頁「示範模式 → 切換為 Apple 健康正式修行」畫面</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：首頁「尚未讀取到 Apple 健康步數」提示卡中的「前往系統設定」與「暫時隱藏」按鈕（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 2 章：五大分頁總覽與操作導覽
+               =============================================================== -->
+          <section id="ch2" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">02</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">五大分頁總覽與操作導覽</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              App 底部共有五個主要分頁，陪伴您從每日散步、足跡探索、歷史回顧一路走到境界圓滿：
+            </p>
+
+            <div class="manual-table-wrap mt-4">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th class="w-24">分頁名稱</th>
+                    <th>核心功能與常見操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-ink">修行</td>
+                    <td>每日總覽首頁：查看主角水墨立繪與直書境界題字、累積修為進度條、大境界試煉與突破操作、今日步數與今日修為雙卡（含地脈加成與效率提示）、溫和健康歇息提醒、今日功課進度條、行囊與丹房快捷入口；底部提供 <strong class="font-semibold text-ink">「修行之道」</strong>、<strong class="font-semibold text-ink">「查看日誌」</strong> 與 <strong class="font-semibold text-ink">「同步健康步數」</strong>（亦支援下拉畫面重新同步），右上角可點 <strong class="font-semibold text-ink">「自訂形象」</strong>。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">山河圖</td>
+                    <td>迷霧探索地圖：滿版地圖搭配水墨迷霧、頂部探索評級與神識半徑、四大互動功能列（<strong class="font-semibold text-ink">九州</strong>／<strong class="font-semibold text-ink">勝境 · 洞府</strong>／<strong class="font-semibold text-ink">地脈</strong>／<strong class="font-semibold text-ink">卷軸</strong>）、右側懸浮工具列（定位、迷霧濃度、地圖圖層、勝境與地脈顯示開關、山河圖說明），以及底部雲遊控制列（啟動／停止開圖或示範漫步）。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">歷練</td>
+                    <td>步數歷史圖表：採 Apple 健康風格的可捲動圖表，支援 <strong class="font-semibold text-ink">日／週／月／年</strong> 四段切換（預設「週」），水平滑動瀏覽歷史、點選單柱檢視明細、點擊 <strong class="font-semibold text-ink">「回到最新」</strong> 迅速返回當下，並於下方彙整 <strong class="font-semibold text-ink">累積步數</strong>、<strong class="font-semibold text-ink">達標天數</strong> 與 <strong class="font-semibold text-ink">累積修為</strong>。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">仙途</td>
+                    <td>境界與成就中心：呈現目前境界、佩戴中稱號（可點擊快速開啟 <strong class="font-semibold text-ink">「佩戴稱號」</strong> 選單）、雙欄入口前往 <strong class="font-semibold text-ink">「道號與功業」</strong>（44 款榮譽稱號＋77 項功業成就）、漸進式揭露的 112 階凡仙境界圖鑑（含過去境界「展開／收合」與「— 仙界篇 —」分界）、境界詳情與「重修天道試煉」，以及達道祖圓滿後的 <strong class="font-semibold text-ink">「踏入輪迴・重修大道」</strong> 入口。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">設定</td>
+                    <td>個人偏好與資料管理：包含示範模式轉正式、每日步數目標（隔日生效）、預設試煉法門與每日 20:00 溫和修行提醒、太虛萬界圖啟封與恢復購買、山河圖「開啟 App 自動雲遊」開關、AI 修行分析（每週日誌與清除本機週報）、備份與 iCloud 同步、主人公畫面客製化、行囊與煉丹房、修為與境界規則、隱私與服務條款、重新同步步數、重新查看引導與重置全部修行資料。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">2.1 歷練分頁四段圖表一覽</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>分頁</th>
+                    <th>每頁顯示</th>
+                    <th>歷史回溯範圍</th>
+                    <th>點選柱條可檢視的細節</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-semibold text-ink">日</td>
+                    <td>24 小時（每 6 小時標記一次）</td>
+                    <td class="whitespace-nowrap">最近 <strong class="font-semibold text-ink">60 天</strong></td>
+                    <td>該小時步數（無紀錄時標示「該時段無步數紀錄」）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">週</td>
+                    <td>7 日（附目標虛線）</td>
+                    <td class="whitespace-nowrap">最近 <strong class="font-semibold text-ink">364 天</strong></td>
+                    <td>該日步數與修為、是否達標（啟用前日期註記「歷史步數 · 不計修為」）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">月</td>
+                    <td>30 日（附目標虛線）</td>
+                    <td class="whitespace-nowrap">最近 <strong class="font-semibold text-ink">730 天</strong></td>
+                    <td>該日步數與修為、是否達標（啟用前日期註記「歷史步數 · 不計修為」）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">年</td>
+                    <td>12 個月日均步數（附目標虛線）</td>
+                    <td class="whitespace-nowrap">最近 <strong class="font-semibold text-ink">36 個月</strong></td>
+                    <td>該月總步數與有紀錄天數</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-tip mt-5">
+              <strong class="font-semibold text-gold">大螢幕與雙欄適配：</strong>若您使用展開後的摺疊螢幕或寬度較大的顯示視窗，<strong class="font-semibold text-ink">修行</strong>、<strong class="font-semibold text-ink">仙途</strong>、<strong class="font-semibold text-ink">行囊與煉丹</strong> 與 <strong class="font-semibold text-ink">主人公畫面客製化</strong> 頁面會自動切換為左右雙欄並排，閱讀更從容；<strong class="font-semibold text-ink">歷練</strong> 頁則維持置中寬幅圖表並自動增加圖表高度，讓趨勢更清晰。
+            </div>
+
+            <!-- 實機截圖展示：IMG-03 與 IMG-04 -->
+            <div class="mt-7 grid gap-6 sm:grid-cols-2">
+              <figure class="flex flex-col items-center rounded-2xl border border-gold/15 bg-paper-light/70 p-5 text-center">
+                <div class="iphone-frame">
+                  <div class="iphone-screen">
+                    <div class="iphone-island" aria-hidden="true"></div>
+                    <img src="screenshots/home.jpg" alt="《步行修仙》修行首頁實機截圖：主角立繪、直書題字、境界進度條與今日步數修為" class="block h-full w-full object-cover object-top" loading="lazy" />
+                    <div class="iphone-home-bar" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <figcaption class="mt-4 text-xs leading-relaxed text-muted">
+                  <span class="mr-1.5 rounded bg-gold/12 px-1.5 py-0.5 font-semibold text-gold">IMG-03</span>
+                  「修行」首頁實機畫面（主角立繪、直書境界題字、進度條、今日步數與修為雙卡）
+                </figcaption>
+              </figure>
+
+              <figure class="flex flex-col items-center rounded-2xl border border-gold/15 bg-paper-light/70 p-5 text-center">
+                <div class="iphone-frame">
+                  <div class="iphone-screen">
+                    <div class="iphone-island" aria-hidden="true"></div>
+                    <img src="screenshots/journey.jpg" alt="《步行修仙》歷練分頁實機截圖：日／週／月／年可捲動步數圖表與三大摘要卡" class="block h-full w-full object-cover object-top" loading="lazy" />
+                    <div class="iphone-home-bar" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <figcaption class="mt-4 text-xs leading-relaxed text-muted">
+                  <span class="mr-1.5 rounded bg-gold/12 px-1.5 py-0.5 font-semibold text-gold">IMG-04</span>
+                  「歷練」分頁實機畫面（四段步數圖表、目標虛線與累積摘要卡）
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- 截圖占位：IMG-05 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-05（例如 Documentation/settings.png 轉 JPG 後放入 screenshots/） -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-05</span>
+                <span class="text-ink">「設定」分頁總覽（每日步數目標、試煉與提醒、太虛萬界圖、山河圖定位、AI 修行分析與修行與資料）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：「套用至明天」、「溫和修行提醒」與「開啟 App 自動雲遊」切換位置（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 3 章：三段步數轉修為與地脈靈韻加成
+               =============================================================== -->
+          <section id="ch3" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">03</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">三段步數轉修為與地脈靈韻加成</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              《步行修仙》希望陪伴您走得長久、走得舒服，而不是為了衝高數字而走得太累。因此每日步數換算修為採用<strong class="font-semibold text-ink">三段邊際遞減機制</strong>——前面最健康的步數回饋最滿，越往後越緩和，鼓勵大家把力氣留給明天。
+            </p>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">3.1 三段邊際遞減規則</h3>
+            <p class="mt-2 text-sm text-muted">每日基礎修為只計算「完整步數」的整數商數（例如 19 步算 1 修為，差的那 1 步走滿 20 步才多 1 修為）：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>單日步數區間</th>
+                    <th class="num">吸收效率</th>
+                    <th>換算規則</th>
+                    <th class="num">本段上限</th>
+                    <th class="num">累計基礎修為</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="whitespace-nowrap font-medium text-ink">0 ～ 12,000 步</td>
+                    <td class="num font-bold text-ink">100%</td>
+                    <td>每完整 <strong class="font-semibold text-ink">10 步 = 1 修為</strong></td>
+                    <td class="num">1,200</td>
+                    <td class="num">1,200</td>
+                  </tr>
+                  <tr>
+                    <td class="whitespace-nowrap font-medium text-ink">12,001 ～ 18,000 步</td>
+                    <td class="num font-bold text-gold">50%</td>
+                    <td>超出 12,000 步部分，每完整 <strong class="font-semibold text-ink">20 步 = 1 修為</strong></td>
+                    <td class="num">+300</td>
+                    <td class="num">1,500</td>
+                  </tr>
+                  <tr>
+                    <td class="whitespace-nowrap font-medium text-ink">18,001 ～ 24,000 步</td>
+                    <td class="num font-bold text-cinnabar">25%</td>
+                    <td>超出 18,000 步部分，每完整 <strong class="font-semibold text-ink">40 步 = 1 修為</strong></td>
+                    <td class="num">+150</td>
+                    <td class="num font-bold text-ink">1,650</td>
+                  </tr>
+                  <tr>
+                    <td class="whitespace-nowrap font-medium text-ink">超過 24,000 步</td>
+                    <td class="num font-semibold text-muted">0%</td>
+                    <td>已達基礎修為上限，不再增加修為</td>
+                    <td class="num">+0</td>
+                    <td class="num font-bold text-ink">1,650</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-health mt-5">
+              <strong class="font-semibold text-ink">真實步數永遠保留：</strong>超過 24,000 步後只是不再額外增加修為，您在 Apple 健康與 App 內的真實步數仍會完整顯示，也會如實計入相關步行成就與週報紀錄。
+            </div>
+
+            <p class="mt-5 text-sm font-medium text-ink">當單日步數越過分段門檻時，首頁會適時浮現溫和的健康歇息提醒卡：</p>
+            <div class="mt-3 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl border border-gold/20 bg-paper-light/90 p-4">
+                <div class="text-xs font-bold text-gold">超過 12,000 步</div>
+                <div class="mt-1 text-sm font-semibold text-ink">氣海漸滿 · 當前修為效率 50%</div>
+                <p class="mt-1 text-xs leading-relaxed text-muted">提醒您細水長流，別忘了適度歇息。</p>
+              </div>
+              <div class="rounded-2xl border border-gold/25 bg-paper-light/90 p-4">
+                <div class="text-xs font-bold text-cinnabar">超過 18,000 步</div>
+                <div class="mt-1 text-sm font-semibold text-ink">過猶不及 · 當前修為效率 25%</div>
+                <p class="mt-1 text-xs leading-relaxed text-muted">提醒您留意膝關節與體力，早日歇息養氣。</p>
+              </div>
+              <div class="rounded-2xl border border-cinnabar/25 bg-cinnabar/[0.04] p-4">
+                <div class="text-xs font-bold text-cinnabar">超過 24,000 步</div>
+                <div class="mt-1 text-sm font-semibold text-ink">今日靈氣圓滿 · 已達修為上限</div>
+                <p class="mt-1 text-xs leading-relaxed text-muted">今日基礎修為已滿，請安心休息，明日再續仙途。</p>
+              </div>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">3.2 每日步數目標與達標獎勵</h3>
+            <ul class="mt-3 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">預設目標：</strong>每日 <strong class="font-semibold text-ink">6,000 步</strong>。</li>
+              <li><strong class="font-semibold text-ink">自訂範圍：</strong>前往 <strong class="font-semibold text-ink">「設定 ＞ 每日步數目標」</strong>，使用滑桿在 <strong class="font-semibold text-ink">2,000 ～ 12,000 步</strong> 之間調整（每格 <strong class="font-semibold text-ink">500 步</strong>），再點擊 <strong class="font-semibold text-ink">「套用至明天」</strong>。</li>
+              <li><strong class="font-semibold text-ink">隔日生效原則：</strong>為了維持公平性，新目標會從<strong class="font-semibold text-ink">下一個當地日曆日</strong>起才生效，不會影響今天已經結算的獎勵。如果想反悔，將滑桿拉回今日目標並點 <strong class="font-semibold text-ink">「取消明日目標變更」</strong> 即可。</li>
+              <li><strong class="font-semibold text-ink">達標獎勵：</strong>達成當日生效目標時，額外獲得 <strong class="font-semibold text-gold">+100 修為</strong>（每天最多一次）。即使選擇較溫和的 2,000 步目標，也能穩穩領到這份鼓勵！</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">3.3 地脈靈韻加成（洞天福地）</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+              當您在「山河圖」將日常散步經過的區域溫養至 <strong class="font-semibold text-ink">「靈眼」</strong> 以上品階後（詳見第 7.5 節），只要當日在該地塊及其周圍 <strong class="font-semibold text-ink">150 公尺</strong>範圍內真實步行累計達 <strong class="font-semibold text-ink">150 公尺</strong>，就能啟動當日的「地脈靈韻」百分比加成：
+            </p>
+            <ul class="mt-3 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">計算方式：</strong>當日<strong class="font-semibold text-ink">基礎修為</strong> × 地脈加成百分比（無條件捨去小數點）。</li>
+              <li><strong class="font-semibold text-ink">免費版與「太虛萬界圖」差異：</strong>免費版生效上限為 <strong class="font-semibold text-ink">「靈眼 +3%」</strong>（單日最多額外 <strong class="font-semibold text-ink">+49 修為</strong>）；啟封「太虛萬界圖」後可解鎖最高 <strong class="font-semibold text-ink">「小世界 +10%」</strong>（單日最多額外 <strong class="font-semibold text-ink">+165 修為</strong>）。</li>
+              <li><strong class="font-semibold text-ink">單日修為總上限：</strong>不含地脈最高 <strong class="font-semibold text-ink">1,750 修為</strong>；含靈眼（+3%）最高 <strong class="font-semibold text-ink">1,799 修為</strong>；含小世界（+10%）最高 <strong class="font-semibold text-gold">1,915 修為</strong>。</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">3.4 步數轉修為數字試算範例</h3>
+            <p class="mt-2 text-sm text-muted">以下範例假設當日生效目標為 <strong class="font-semibold text-ink">6,000 步</strong>：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table wide">
+                <thead>
+                  <tr>
+                    <th class="num">今日步數</th>
+                    <th>效率區間</th>
+                    <th class="num">基礎修為</th>
+                    <th class="num">達標獎勵</th>
+                    <th class="num">不含地脈總計</th>
+                    <th class="num">含靈眼 (+3%)</th>
+                    <th class="num">含小世界 (+10%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num">1,500 步</td>
+                    <td>100%</td>
+                    <td class="num">150</td>
+                    <td class="num">0</td>
+                    <td class="num font-bold text-ink">150</td>
+                    <td class="num">154</td>
+                    <td class="num">165</td>
+                  </tr>
+                  <tr>
+                    <td class="num">6,000 步</td>
+                    <td>100%</td>
+                    <td class="num">600</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">700</td>
+                    <td class="num">718</td>
+                    <td class="num">760</td>
+                  </tr>
+                  <tr>
+                    <td class="num">12,000 步</td>
+                    <td>100%</td>
+                    <td class="num">1,200</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">1,300</td>
+                    <td class="num">1,336</td>
+                    <td class="num">1,420</td>
+                  </tr>
+                  <tr>
+                    <td class="num">15,000 步</td>
+                    <td>50%</td>
+                    <td class="num">1,350</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">1,450</td>
+                    <td class="num">1,490</td>
+                    <td class="num">1,585</td>
+                  </tr>
+                  <tr>
+                    <td class="num">18,000 步</td>
+                    <td>50%</td>
+                    <td class="num">1,500</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">1,600</td>
+                    <td class="num">1,645</td>
+                    <td class="num">1,750</td>
+                  </tr>
+                  <tr>
+                    <td class="num">24,000 步</td>
+                    <td>25%</td>
+                    <td class="num">1,650</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">1,750</td>
+                    <td class="num">1,799</td>
+                    <td class="num font-bold text-gold">1,915</td>
+                  </tr>
+                  <tr>
+                    <td class="num">28,000 步</td>
+                    <td>0%（封頂）</td>
+                    <td class="num">1,650</td>
+                    <td class="num">+100</td>
+                    <td class="num font-bold text-ink">1,750</td>
+                    <td class="num">1,799</td>
+                    <td class="num font-bold text-gold">1,915</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">3.5 可信對帳與健康資料校正</h3>
+            <ul class="mt-3 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">重複同步不會重複加分：</strong>總修為是由「所有已納入結算的每一天」重新加總而成；同一天按 10 次 <strong class="font-semibold text-ink">「同步健康步數」</strong>，只要步數相同，修為就完全不變。</li>
+              <li><strong class="font-semibold text-ink">雙裝置自動去重：</strong>同時使用 iPhone 與 Apple Watch 的朋友請放心，App 直接採用 Apple 健康整合去重後的合併步數，不會重複計算。</li>
+              <li><strong class="font-semibold text-ink">歷史步數修正：</strong>若 Apple 健康事後補登、刪除或修正某天的步數，重新同步後修為可能會隨之上升或微調；這只是忠實反映健康資料校正，並非懲罰，而且<strong class="font-semibold text-ink">已經正式突破的大境界永遠不會倒退</strong>。若查詢暫時失敗或無資料，系統會保留上次可信紀錄並顯示「待同步」，絕不會將失敗當成 0 步覆蓋。</li>
+            </ul>
+          </section>
+
+          <!-- ===============================================================
+               第 4 章：112 階凡仙境界與輪迴轉世
+               =============================================================== -->
+          <section id="ch4" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">04</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">112 階凡仙境界與輪迴轉世</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              從踏出凡間第一步，到登臨飛升、證道道祖，《步行修仙》共規劃 <strong class="font-semibold text-ink">16 組境界群組、合計 112 階</strong>。<strong class="font-semibold text-ink">境界突破完全不消耗修為</strong>，累積的修為就是您一步一步走過的見證。
+            </p>
+            <ul class="mt-3 space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">凡界篇（92 階）：</strong><strong class="font-semibold text-ink">凡人</strong>（1 階）＋ <strong class="font-semibold text-ink">練氣期～渡劫期</strong>（9 個大境界，各細分「一重～九重、圓滿」共 10 小階，合計 90 階）＋ <strong class="font-semibold text-ink">飛升</strong>（1 階）。</li>
+              <li><strong class="font-semibold text-ink">仙界篇（20 階）：</strong><strong class="font-semibold text-ink">地仙期、真仙期、金仙期、大羅金仙期、道祖期</strong>（5 個仙界大境界，各細分「初期／中期／後期／圓滿」4 小階，合計 20 階）。</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">4.1 16 組凡仙境界完整對照表</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table wide">
+                <thead>
+                  <tr>
+                    <th>篇界</th>
+                    <th>境界群組</th>
+                    <th>細分階段</th>
+                    <th class="num">起始修為門檻</th>
+                    <th>仙界四階門檻<br /><span class="text-[11px] font-normal text-muted">初期／中期／後期／圓滿</span></th>
+                    <th>代表副標<br /><span class="text-[11px] font-normal text-muted">初／中／後／圓滿</span></th>
+                    <th>神識半徑與稱號</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">凡人</td><td class="whitespace-nowrap">凡人</td><td class="num">0</td><td>—</td><td>初入仙途</td><td class="whitespace-nowrap"><strong class="text-ink">3m</strong>（初開靈目）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">練氣期</td><td class="whitespace-nowrap">練氣一重～圓滿</td><td class="num">300</td><td>—</td><td>靈氣初現／氣行周天／靈脈漸成／築基在望</td><td class="whitespace-nowrap"><strong class="text-ink">5m</strong>（神識初展）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">築基期</td><td class="whitespace-nowrap">築基一重～圓滿</td><td class="num">9,000</td><td>—</td><td>道基初成／靈台穩固／真元凝實／金丹將結</td><td class="whitespace-nowrap"><strong class="text-ink">7m</strong>（神識涵虛）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">金丹期</td><td class="whitespace-nowrap">金丹一重～圓滿</td><td class="num">46,000</td><td>—</td><td>丹成一轉／丹光流轉／金丹大成／元嬰將生</td><td class="whitespace-nowrap"><strong class="text-ink">9m</strong>（靈覺漸廣）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">元嬰期</td><td class="whitespace-nowrap">元嬰一重～圓滿</td><td class="num">150,000</td><td>—</td><td>丹碎嬰生／元神初現／嬰神通明／神遊將啟</td><td class="whitespace-nowrap"><strong class="text-ink">11m</strong>（元神外放）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">化神期</td><td class="whitespace-nowrap">化神一重～圓滿</td><td class="num">210,000</td><td>—</td><td>心感天地／神遊太虛／化神圓融／虛實將生</td><td class="whitespace-nowrap"><strong class="text-ink">13m</strong>（神遊八方）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">煉虛期</td><td class="whitespace-nowrap">煉虛一重～圓滿</td><td class="num">300,000</td><td>—</td><td>虛實相生／行止無礙／太虛澄明／合體在望</td><td class="whitespace-nowrap"><strong class="text-ink">15m</strong>（虛空觀照）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">合體期</td><td class="whitespace-nowrap">合體一重～圓滿</td><td class="num">420,000</td><td>—</td><td>身神合一／法身初顯／乾坤在胸／大乘將成</td><td class="whitespace-nowrap"><strong class="text-ink">17m</strong>（身合山河）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">大乘期</td><td class="whitespace-nowrap">大乘一重～圓滿</td><td class="num">600,000</td><td>—</td><td>大道將成／萬法歸宗／氣貫長虹／天劫將臨</td><td class="whitespace-nowrap"><strong class="text-ink">19m</strong>（氣吞萬象）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">渡劫期</td><td class="whitespace-nowrap">渡劫一重～圓滿</td><td class="num">850,000</td><td>—</td><td>雷劫臨身／歷劫不滅／劫火煉真／飛升在即</td><td class="whitespace-nowrap"><strong class="text-ink">21m</strong>（洞徹乾坤）</td></tr>
+                  <tr><td>凡界</td><td class="font-bold text-ink whitespace-nowrap">飛升</td><td class="whitespace-nowrap">飛升</td><td class="num">1,200,000</td><td>—</td><td>登臨仙界</td><td class="whitespace-nowrap"><strong class="text-ink">23m</strong>（照見寰宇）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td><span class="font-semibold text-gold">仙界</span></td><td class="font-bold text-ink whitespace-nowrap">地仙期</td><td class="whitespace-nowrap">地仙初期～圓滿</td><td class="num">1,350,000</td><td class="tabular-nums text-xs">1,350,000 / 1,450,000 / 1,550,000 / 1,650,000</td><td>初入仙籍／地脈相合／仙元初凝／真仙在望</td><td class="whitespace-nowrap"><strong class="text-gold">25m</strong>（地脈通靈）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td><span class="font-semibold text-gold">仙界</span></td><td class="font-bold text-ink whitespace-nowrap">真仙期</td><td class="whitespace-nowrap">真仙初期～圓滿</td><td class="num">1,750,000</td><td class="tabular-nums text-xs">1,750,000 / 1,860,000 / 1,970,000 / 2,085,000</td><td>真仙初成／長生久視／仙魂澄澈／金仙將證</td><td class="whitespace-nowrap"><strong class="text-gold">27m</strong>（真視九霄）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td><span class="font-semibold text-gold">仙界</span></td><td class="font-bold text-ink whitespace-nowrap">金仙期</td><td class="whitespace-nowrap">金仙初期～圓滿</td><td class="num">2,200,000</td><td class="tabular-nums text-xs">2,200,000 / 2,325,000 / 2,450,000 / 2,575,000</td><td>不朽金身／法則初明／金光萬丈／大羅可期</td><td class="whitespace-nowrap"><strong class="text-gold">29m</strong>（金眸映界）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td><span class="font-semibold text-gold">仙界</span></td><td class="font-bold text-ink whitespace-nowrap">大羅金仙期</td><td class="whitespace-nowrap">大羅金仙初期～圓滿</td><td class="num">2,700,000</td><td class="tabular-nums text-xs">2,700,000 / 2,835,000 / 2,970,000 / 3,110,000</td><td>超脫時空／大羅圓明／萬劫不磨／合道在即</td><td class="whitespace-nowrap"><strong class="text-gold">31m</strong>（大羅觀世）</td></tr>
+                  <tr class="bg-gold/[0.06]"><td><span class="font-semibold text-gold">仙界</span></td><td class="font-bold text-ink whitespace-nowrap">道祖期</td><td class="whitespace-nowrap">道祖初期～圓滿</td><td class="num">3,250,000</td><td class="tabular-nums text-xs">3,250,000 / 3,400,000 / 3,550,000 / <strong class="text-gold">3,700,000</strong></td><td>混元初證／萬道歸一／與道同流／大道圓滿</td><td class="whitespace-nowrap"><strong class="text-gold">33m</strong>（大道無垠）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">4.2 晉升方式、突破演出與漸進式圖鑑</h3>
+            <ul class="mt-3 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">小境界自動晉升：</strong>例如「練氣一重 → 練氣二重」、或「地仙初期 → 地仙中期」，只要修為達到門檻就會自動晉升。若一次同步跨越數個小境界，系統只會合併播放最高境界的突破演出，不會連環彈窗打擾您。</li>
+              <li><strong class="font-semibold text-ink">大境界手動突破：</strong>凡界各境「一重」、「飛升」，以及仙界各境「初期」（共 <strong class="font-semibold text-ink">15 階</strong>），需同時達成修為門檻並完成指定步行試煉（詳見第 5 章），再點擊 <strong class="font-semibold text-ink">「渡劫突破」</strong> 正式晉升。</li>
+              <li><strong class="font-semibold text-ink">突破演出與友善動態：</strong>播放水墨光環與星芒演出時，點擊 <strong class="font-semibold text-ink">「收斂氣息・繼續修行」</strong> 即可關閉。若您在 iPhone 系統開啟「減少動態效果」，演出會自動簡化為柔和的靜態光暈。</li>
+              <li><strong class="font-semibold text-ink">仙途漸進式圖鑑：</strong>打開 <strong class="font-semibold text-ink">「仙途」</strong> 分頁後，已走過的過去境界預設收合（可隨時點 <strong class="font-semibold text-ink">「展開／收合」</strong> 查閱），畫面僅顯示目前境界、下一小階與下一大境界；更遠的境界則以雲霧隱去（「後續境界尚在雲霧之中，隨修行精進逐步顯現。」），踏入仙界前也會出現 <strong class="font-semibold text-ink">「— 仙界篇 —」</strong> 分界線，保留循序漸進的驚喜。</li>
+            </ul>
+
+            <!-- 實機截圖：IMG-06 -->
+            <figure class="mx-auto mt-6 flex max-w-md flex-col items-center rounded-2xl border border-gold/15 bg-paper-light/70 p-5 text-center">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="iphone-island" aria-hidden="true"></div>
+                  <img src="screenshots/realms.jpg" alt="《步行修仙》仙途境界圖鑑實機截圖：榮譽稱號、功業成就與漸進式雲霧揭露境界表" class="block h-full w-full object-cover object-top" loading="lazy" />
+                  <div class="iphone-home-bar" aria-hidden="true"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 text-xs leading-relaxed text-muted">
+                <span class="mr-1.5 rounded bg-gold/12 px-1.5 py-0.5 font-semibold text-gold">IMG-06</span>
+                「仙途」分頁實機畫面（目前境界摘要、雙欄道號與功業卡、境界群組神識半徑與漸進圖鑑）
+              </figcaption>
+            </figure>
+
+            <h3 class="mt-8 text-base font-bold text-ink sm:text-lg">4.3 輪迴轉世（踏入第 N 世重修）</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+              當您以恆心走完凡仙 112 階、登頂 <strong class="font-semibold text-ink">「道祖圓滿」</strong> 後，即可自由選擇是否重修大道，開啟新一輪的輪迴旅程。
+            </p>
+            <div class="mt-3 rounded-2xl border border-gold/20 bg-paper-light/80 p-4 text-sm leading-relaxed text-ink/90">
+              <div class="font-semibold text-ink">觸發條件（需同時符合）：</div>
+              <ol class="mt-1.5 list-decimal space-y-1 pl-5 marker:font-semibold marker:text-gold">
+                <li>處於正式修行模式（非示範模式）。</li>
+                <li>已達最高階 <strong class="font-semibold text-ink">「道祖圓滿」</strong>。</li>
+                <li><strong class="font-semibold text-ink">目前沒有任何進行中的試煉或重修試煉。</strong></li>
+              </ol>
+              <p class="mt-2.5 text-muted">
+                <strong class="font-semibold text-ink">操作步驟：</strong>前往 <strong class="font-semibold text-ink">「修行」</strong> 首頁進度卡或 <strong class="font-semibold text-ink">「仙途」</strong> 輪迴入口卡，點擊 <strong class="font-semibold text-ink">「踏入輪迴・重修大道」</strong> → 詳閱確認視窗後點擊 <strong class="font-semibold text-ink">「確認踏入第 N 世重修」</strong>（若想繼續停留，點 <strong class="font-semibold text-ink">「暫時留駐道祖境」</strong> 即可）。
+              </p>
+            </div>
+
+            <div class="manual-table-wrap mt-4">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th>項目</th>
+                    <th>輪迴後狀態</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>全部歷史步數與歷世累積總修為</td>
+                    <td><strong class="font-semibold text-ink">永久保留</strong>（首頁同步顯示「本世修行進度」與「歷世累積總修為」）</td>
+                  </tr>
+                  <tr>
+                    <td>山河圖已開疆域、九州、勝境、洞府與地脈</td>
+                    <td><strong class="font-semibold text-ink">永久保留</strong></td>
+                  </tr>
+                  <tr>
+                    <td>山河圖神識半徑</td>
+                    <td><strong class="font-semibold text-gold">永久保留最高規格 33 公尺</strong>（無須再從 3 公尺重練）</td>
+                  </tr>
+                  <tr>
+                    <td>已解鎖之榮譽稱號與功業成就</td>
+                    <td><strong class="font-semibold text-ink">永久保留</strong></td>
+                  </tr>
+                  <tr>
+                    <td>行囊中的護心丹、神識丹、育靈露、靈草與煉丹熟練度</td>
+                    <td><strong class="font-semibold text-ink">永久保留</strong></td>
+                  </tr>
+                  <tr>
+                    <td>額外賜福獎勵</td>
+                    <td>立即獲賜 <strong class="font-semibold text-gold">護心丹 ×2</strong>（若已滿倉會安全轉入「待領取獎勵」）</td>
+                  </tr>
+                  <tr>
+                    <td>本世境界與大境界試煉</td>
+                    <td>以當下總修為作為新起點，從 <strong class="font-semibold text-ink">「凡人」</strong> 重新開啟第 N 世（立繪題字與仙途加上 <strong class="font-semibold text-ink">「第 N 世」</strong> 仙玉印章）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              完成第 <strong class="font-semibold text-ink">1／3／5</strong> 次輪迴時，還會分別解鎖專屬成就（初入輪迴／三世重修／五世道主）與仙玉級尊號：<strong class="font-semibold text-ink">輪迴行者</strong>、<strong class="font-semibold text-ink">三世道君</strong>、<strong class="font-semibold text-ink">萬劫輪迴主</strong>。
+            </p>
+
+            <!-- 截圖占位：IMG-07 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-07 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-07</span>
+                <span class="text-ink">突破演出畫面（含「收斂氣息・繼續修行」）與輪迴轉世確認對話框</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：道祖圓滿後的「踏入輪迴・重修大道」按鈕與「第 N 世」直書印章（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 5 章：天道／養氣試煉、榮譽稱號與功業成就
+               =============================================================== -->
+          <section id="ch5" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">05</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">天道／養氣試煉、榮譽稱號與功業成就</h2>
+            </div>
+
+            <h3 class="mt-5 text-base font-bold text-ink sm:text-lg">5.1 大境界雙軌試煉怎麼玩</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+              當累積修為跨越大境界門檻時，首頁會出現 <strong class="font-semibold text-ink">「靈氣已滿・（試煉名稱）待啟」</strong> 卡片，您可以自由選擇兩種法門之一再點擊 <strong class="font-semibold text-ink">「開始試煉」</strong>：
+            </p>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-gold/25 bg-gold/[0.05] p-4">
+                <div class="text-sm font-bold text-gold">天道試煉</div>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink/90">標準挑戰門檻；完成後除晉升境界外，另獲該境界專屬的 <strong class="font-semibold text-ink">「完美〇〇」榮譽稱號</strong>。</p>
+              </div>
+              <div class="rounded-2xl border border-ink/15 bg-paper-light/85 p-4">
+                <div class="text-sm font-bold text-ink">養氣試煉</div>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink/90">較溫和的步數或更寬裕的天數窗口；<strong class="font-semibold text-ink">可獲得完全相同的境界與成就</strong>，不帶任何懲罰或減損，適合依自身體能與生活步調前行。</p>
+              </div>
+            </div>
+
+            <div class="callout callout-tip mt-4">
+              <div class="font-semibold text-gold">試煉小貼士</div>
+              <ul class="mt-1.5 space-y-1.5 pl-4 text-sm list-disc marker:text-gold/75">
+                <li><strong class="font-semibold text-ink">從開始當日起算：</strong>啟動當日已走的步數可計入本次試煉，啟動日<strong class="font-semibold text-ink">之前</strong>的日期不追溯。</li>
+                <li><strong class="font-semibold text-ink">同一時間只進行一場試煉：</strong>預設法門可在「設定 ＞ 試煉與提醒 ＞ 預設試煉法門」調整，每次啟動前亦可臨時切換。</li>
+                <li><strong class="font-semibold text-ink">不扣修為、不降境界：</strong>卡關期間日常修為照常累積；若遇忙碌或身體不適，可點紅色按鈕 <strong class="font-semibold text-ink">「放棄並重新開始」</strong>（確認「放棄並結束本次試煉」），或待試煉視窗結束後再重啟或改選養氣試煉，不會損失既有修為。</li>
+                <li><strong class="font-semibold text-ink">暫定與日結：</strong>當天尚未跨日前會顯示 <strong class="font-semibold text-ink">「今日暫計」</strong>，跨日並完成 Apple 健康日結算後才會正式計入；若某天資料尚待同步，會標示為「部分日期尚待同步或未日結，目前為暫定進度」。</li>
+                <li><strong class="font-semibold text-ink">四種試煉型態：</strong>① 單日達標；② 連續 N 日達標（<strong class="font-semibold text-ink">唯一可使用護心丹保護</strong>的型態）；③ 固定 N 日內任選 K 日達標；④ 固定 N 日內累積總步數。</li>
+              </ul>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">5.2 全 15 組凡仙大境界試煉對照表</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table wide">
+                <thead>
+                  <tr>
+                    <th>晉升方向</th>
+                    <th>試煉名稱</th>
+                    <th>天道試煉</th>
+                    <th>養氣試煉</th>
+                    <th>天道專屬稱號</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="whitespace-nowrap">凡人 → 練氣一重</td><td class="font-semibold text-ink whitespace-nowrap">引氣入體</td><td>單日 ≥ 5,000 步</td><td>單日 ≥ 3,000 步</td><td class="whitespace-nowrap">完美練氣（古銅）</td></tr>
+                  <tr><td class="whitespace-nowrap">練氣 → 築基一重</td><td class="font-semibold text-ink whitespace-nowrap">築基天關</td><td>單日 ≥ 10,000 步</td><td>單日 ≥ 6,500 步</td><td class="whitespace-nowrap">完美築基（古銅）</td></tr>
+                  <tr><td class="whitespace-nowrap">築基 → 金丹一重</td><td class="font-semibold text-ink whitespace-nowrap">凝丹試煉</td><td>連續 3 日，每日 ≥ 12,000 步</td><td>5 日內，3 日達 ≥ 8,000 步</td><td class="whitespace-nowrap">完美金丹（鎏金）</td></tr>
+                  <tr><td class="whitespace-nowrap">金丹 → 元嬰一重</td><td class="font-semibold text-ink whitespace-nowrap">元嬰心劫</td><td>7 日內，5 日達 ≥ 12,000 步</td><td>10 日內，5 日達 ≥ 8,500 步</td><td class="whitespace-nowrap">完美元嬰（鎏金）</td></tr>
+                  <tr><td class="whitespace-nowrap">元嬰 → 化神一重</td><td class="font-semibold text-ink whitespace-nowrap">化神雷劫</td><td>連續 5 日，每日 ≥ 15,000 步</td><td>8 日內，5 日達 ≥ 10,000 步</td><td class="whitespace-nowrap">完美化神（鎏金）</td></tr>
+                  <tr><td class="whitespace-nowrap">化神 → 煉虛一重</td><td class="font-semibold text-ink whitespace-nowrap">虛空試煉</td><td>7 日內累積 ≥ 100,000 步</td><td>10 日內累積 ≥ 70,000 步</td><td class="whitespace-nowrap">完美煉虛（鎏金）</td></tr>
+                  <tr><td class="whitespace-nowrap">煉虛 → 合體一重</td><td class="font-semibold text-ink whitespace-nowrap">天人合一</td><td>14 日內，10 日達 ≥ 15,000 步</td><td>18 日內，10 日達 ≥ 10,000 步</td><td class="whitespace-nowrap">完美合體（硃砂）</td></tr>
+                  <tr><td class="whitespace-nowrap">合體 → 大乘一重</td><td class="font-semibold text-ink whitespace-nowrap">九重天劫</td><td>連續 7 日，每日 ≥ 18,000 步</td><td>11 日內，7 日達 ≥ 12,000 步</td><td class="whitespace-nowrap">完美大乘（硃砂）</td></tr>
+                  <tr><td class="whitespace-nowrap">大乘 → 渡劫一重</td><td class="font-semibold text-ink whitespace-nowrap">萬雷天劫</td><td>30 日內累積 ≥ 450,000 步</td><td>35 日內累積 ≥ 320,000 步</td><td class="whitespace-nowrap">完美渡劫（硃砂）</td></tr>
+                  <tr><td class="whitespace-nowrap">渡劫 → 飛升</td><td class="font-semibold text-ink whitespace-nowrap">飛升仙劫</td><td>30 日內，20 日達 ≥ 18,000 步</td><td>35 日內，20 日達 ≥ 12,000 步</td><td class="whitespace-nowrap">完美飛升（硃砂）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td class="whitespace-nowrap">飛升 → 地仙初期</td><td class="font-semibold text-ink whitespace-nowrap">地仙洗塵劫</td><td>45 日內累積 ≥ 600,000 步</td><td>50 日內累積 ≥ 420,000 步</td><td class="whitespace-nowrap text-gold font-medium">完美地仙（仙玉）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td class="whitespace-nowrap">地仙 → 真仙初期</td><td class="font-semibold text-ink whitespace-nowrap">真仙長明劫</td><td>連續 10 日，每日 ≥ 14,000 步</td><td>15 日內，10 日達 ≥ 9,500 步</td><td class="whitespace-nowrap text-gold font-medium">完美真仙（仙玉）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td class="whitespace-nowrap">真仙 → 金仙初期</td><td class="font-semibold text-ink whitespace-nowrap">金仙不朽劫</td><td>45 日內，30 日達 ≥ 15,000 步</td><td>50 日內，30 日達 ≥ 10,000 步</td><td class="whitespace-nowrap text-gold font-medium">完美金仙（仙玉）</td></tr>
+                  <tr class="bg-gold/[0.04]"><td class="whitespace-nowrap">金仙 → 大羅金仙初期</td><td class="font-semibold text-ink whitespace-nowrap">大羅時空劫</td><td>60 日內累積 ≥ 840,000 步</td><td>65 日內累積 ≥ 585,000 步</td><td class="whitespace-nowrap text-gold font-medium">完美大羅（仙玉）</td></tr>
+                  <tr class="bg-gold/[0.06]"><td class="whitespace-nowrap">大羅金仙 → 道祖初期</td><td class="font-semibold text-ink whitespace-nowrap">混元合道劫</td><td>90 日內，65 日達 ≥ 15,000 步</td><td>90 日內，55 日達 ≥ 10,500 步</td><td class="whitespace-nowrap text-gold font-medium">完美道祖（仙玉）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">5.3 重修天道試煉補領稱號</h3>
+            <p class="mt-2 text-sm text-muted">先前透過「養氣試煉」順利突破的大境界，若日後體力與節奏合適、想再次挑戰天道標準：</p>
+            <ol class="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li>前往 <strong class="font-semibold text-ink">「仙途」</strong> 分頁，必要時點開過去境界的 <strong class="font-semibold text-ink">「展開」</strong>，點選該大境界進入 <strong class="font-semibold text-ink">「境界詳情」</strong>。</li>
+              <li>確認目前沒有其他進行中的試煉後，點擊 <strong class="font-semibold text-ink">「重修天道試煉（挑戰『完美〇〇』）」</strong>。</li>
+              <li>試煉進行期間可於 <strong class="font-semibold text-ink">「修行」</strong> 首頁追蹤進度（右上標籤顯示 <code>重修稱號 · 境界名</code>）；完成後點擊 <strong class="font-semibold text-ink">「圓滿領取稱號」</strong>，即可補領專屬稱號，<strong class="font-semibold text-ink">不影響既有境界與修為</strong>。</li>
+            </ol>
+
+            <!-- 截圖占位：IMG-08 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-08 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-08</span>
+                <span class="text-ink">「修行」首頁大境界試煉卡片（天道試煉／養氣試煉切換、進行中進度與「渡劫突破」按鈕）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：試煉法門切換器、「使用護心丹保護」按鈕與「放棄並重新開始」位置（iPhone 直式截圖）
+              </p>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">5.4 道號與功業（44 款榮譽稱號＋77 項功業成就）</h3>
+            <p class="mt-2 text-sm text-muted">從 <strong class="font-semibold text-ink">「仙途」</strong> 分頁點擊 <strong class="font-semibold text-ink">「榮譽稱號」</strong> 或 <strong class="font-semibold text-ink">「功業成就」</strong> 卡片，即可進入 <strong class="font-semibold text-ink">「道號與功業」</strong>，透過頂部分段切換瀏覽兩大圖鑑：</p>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+                <div class="text-sm font-bold text-ink">A. 榮譽稱號（共 44 款）</div>
+                <ul class="mt-2.5 space-y-2 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                  <li><strong class="font-semibold text-ink">4 大群組：</strong>境界試煉（15）、步履丹道（10）、山河遊歷（10）、宗師尊號（9，含 3 款輪迴稱號）。</li>
+                  <li><strong class="font-semibold text-ink">5 級稀有度配色：</strong>墨印（3）、古銅（8）、鎏金（15）、硃砂（10）、仙玉（8），連動首頁直書印章與仙途摘要卡。</li>
+                  <li><strong class="font-semibold text-ink">佩戴方式：</strong>預設自動佩戴最新解鎖稱號；可點擊指定佩戴，或切換 <strong class="font-semibold text-ink">「暫不顯示」／「自動佩戴」</strong>。在「仙途」首頁點稱號下拉膠囊亦可快速開啟 <strong class="font-semibold text-ink">「佩戴稱號」</strong> 選單。</li>
+                  <li>部分與秘聞成就連動的隱藏稱號，達成前不會提前顯示名稱。</li>
+                </ul>
+              </div>
+
+              <div class="rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+                <div class="text-sm font-bold text-ink">B. 功業成就（共 77 項）</div>
+                <ul class="mt-2.5 space-y-2 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                  <li><strong class="font-semibold text-ink">5 大分類：</strong>步履修行（20）、境界試煉（22）、山河遊歷（21）、丹道日課（8）、秘聞奇遇（6），支援「全部／進行中／已達成」篩選。</li>
+                  <li><strong class="font-semibold text-ink">近在咫尺：</strong>自動挑出最多 <strong class="font-semibold text-ink">3 項</strong> 最接近完成的非隱藏成就。</li>
+                  <li><strong class="font-semibold text-ink">多階系列摺疊：</strong>如積步成道、日課精進、連綿不息、開拓疆域等，可點 <strong class="font-semibold text-ink">「展開各階」／「收合」</strong>。</li>
+                  <li><strong class="font-semibold text-ink">護心丹獎勵：</strong>共 <strong class="font-semibold text-gold">13 項</strong> 里程碑成就各贈 <strong class="font-semibold text-gold">護心丹 ×1</strong>（十萬里路、百萬仙蹤、五百萬步、月積寸功、歲月為爐、一月恆心、百日長明、金丹大道、登臨仙界、真仙長明、混元道祖、方圓十里、縱橫山海）。</li>
+                  <li><strong class="font-semibold text-ink">6 項隱藏「秘聞奇遇」：</strong>解鎖前以「？？？／秘聞」及詩意線索呈現。</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 截圖占位：IMG-09 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-09 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-09</span>
+                <span class="text-ink">「道號與功業」雙分頁（榮譽稱號稀有度徽章與功業成就「近在咫尺」／隱藏秘聞列）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：稀有度印章配色、群組篩選膠囊、多階系列「展開各階」按鈕（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 6 章：行囊、煉丹房與護心丹
+               =============================================================== -->
+          <section id="ch6" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">06</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">行囊、煉丹房與護心丹</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              穩定散步不僅提升境界，也會慢慢累積靈材與丹藥，讓您在偶爾遇雨、加班或想多歇一天時，擁有溫柔的容錯空間。
+            </p>
+            <ul class="mt-2.5 space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">開啟路徑：</strong>點擊「修行」首頁的 <strong class="font-semibold text-ink">「行囊與丹房」</strong> 卡片，或前往 <strong class="font-semibold text-ink">「設定 ＞ 修行與資料 ＞ 行囊與煉丹房」</strong>。</li>
+              <li><strong class="font-semibold text-ink">三大分區：</strong>進入 <strong class="font-semibold text-ink">「行囊與煉丹」</strong> 後，上方可切換 <strong class="font-semibold text-ink">「丹藥」／「靈材」／「丹房」</strong>。頁面最底部為 <strong class="font-semibold text-ink">「最近流水帳」</strong>，完整呈現最新 <strong class="font-semibold text-ink">20 筆</strong> 道具增減紀錄。</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">6.1 四種道具與上限總表</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>道具名稱</th>
+                    <th class="num">持有上限</th>
+                    <th>取得方式</th>
+                    <th>用途說明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">護心丹</td>
+                    <td class="num font-semibold">5</td>
+                    <td>首次正式授權開局 <strong class="font-semibold text-ink">×2</strong>、輪迴轉世 <strong class="font-semibold text-ink">×2</strong>、七日勤修 <strong class="font-semibold text-ink">×1</strong>、13 項里程碑成就各 <strong class="font-semibold text-ink">×1</strong>、丹房煉製</td>
+                    <td>在連續型大境界試煉中，保護 <strong class="font-semibold text-ink">1 次</strong> 已結算的未達標日不斷鏈</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">神識丹</td>
+                    <td class="num font-semibold">5</td>
+                    <td>丹房以靈草 ×4 煉製</td>
+                    <td>服用後 <strong class="font-semibold text-ink">2 小時</strong>內，山河圖神識半徑暫時 <strong class="font-semibold text-gold">+20 公尺</strong>（可續服延長，上限 <strong class="font-semibold text-ink">4 小時</strong>）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">育靈露</td>
+                    <td class="num font-semibold">5</td>
+                    <td>丹房以靈草 ×6 煉製</td>
+                    <td>施用於任一座本命洞府（聚靈 <strong class="font-semibold text-ink">+1 日</strong>）或已記錄溫養地塊（溫養 <strong class="font-semibold text-ink">+2 日</strong>）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">靈草</td>
+                    <td class="num font-semibold">99</td>
+                    <td>單日步行達 <strong class="font-semibold text-ink">8,000 步</strong>（跨日結算後獲得 <strong class="font-semibold text-ink">1 株</strong>，每日最多 1 次）</td>
+                    <td>煉丹房煉製上述三種丹藥之材料</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">6.2 七日勤修與「待領取獎勵」</h3>
+            <ul class="mt-2.5 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">七日勤修：</strong>連續 <strong class="font-semibold text-ink">7 個已結算日</strong>皆達成「當日生效個人目標步數」，即獲贈 <strong class="font-semibold text-gold">護心丹 ×1</strong>，領取後歸零重新累計下一組七日（若某日未達標則重新計算，不扣修為）。首頁行囊卡會即時顯示目前進度 <code>X/7</code>。</li>
+              <li><strong class="font-semibold text-ink">待領取獎勵：</strong>若獲得護心丹、靈草或「一爐雙丹」額外成品時，包包已經裝滿，獎勵<strong class="font-semibold text-ink">絕不會消失</strong>，而是安全暫存在「行囊與煉丹」頂部的 <strong class="font-semibold text-ink">「待領取獎勵」</strong> 區塊；日後用掉一些騰出空間，回來點 <strong class="font-semibold text-ink">「領取可用獎勵」</strong> 即可收下。</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">6.3 護心丹使用方式與連續試煉範例</h3>
+            <ul class="mt-2.5 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">適用範圍：</strong>僅限 <strong class="font-semibold text-ink">連續型大境界試煉</strong>（凝丹試煉、化神雷劫、九重天劫、真仙長明劫）；每次試煉最多使用 <strong class="font-semibold text-ink">1 顆</strong>。</li>
+              <li><strong class="font-semibold text-ink">絕不自動扣除：</strong>護心丹無法在行囊中直接使用。必須等某天<strong class="font-semibold text-ink">已跨日結算且未達標</strong>、先前至少已有 <strong class="font-semibold text-ink">1 個連續達標日</strong>、而且下一個達標日尚未結算之前，您會在 <strong class="font-semibold text-ink">「修行」首頁的試煉卡</strong> 看到 <strong class="font-semibold text-ink">「使用護心丹保護 YYYY-MM-DD（剩餘 N 顆）」</strong> 按鈕。點擊並確認 <strong class="font-semibold text-ink">「消耗護心丹 ×1 保護 …」</strong> 後才會扣除。</li>
+              <li><strong class="font-semibold text-ink">重要語意：</strong>受保護的那一天<strong class="font-semibold text-ink">不會</strong>計入達標天數，也不會更動 Apple 健康步數；它只像一座溫柔的橋，讓前後的達標日繼續接起來。若日後 Apple 健康修正資料讓那一天剛好變為達標，已消耗的護心丹<strong class="font-semibold text-ink">不予退還</strong>。</li>
+            </ul>
+
+            <p class="mt-4 text-sm font-semibold text-ink">數字範例（以「凝丹試煉」天道：連續 3 日 ≥ 12,000 步為例）：</p>
+            <div class="manual-table-wrap mt-2.5">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th class="num">實際步數</th>
+                    <th>是否達標</th>
+                    <th>操作</th>
+                    <th>連續達標累計</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="whitespace-nowrap">第 1 天</td>
+                    <td class="num">12,300 步</td>
+                    <td>是</td>
+                    <td>正常日結</td>
+                    <td class="font-semibold text-ink whitespace-nowrap">1 / 3 日</td>
+                  </tr>
+                  <tr class="bg-gold/[0.04]">
+                    <td class="whitespace-nowrap">第 2 天</td>
+                    <td class="num">8,600 步</td>
+                    <td>否（遇雨少走）</td>
+                    <td>隔日於首頁使用 <strong class="font-semibold text-gold">護心丹 ×1</strong> 保護</td>
+                    <td class="whitespace-nowrap">維持 <strong class="font-semibold text-ink">1 / 3 日</strong>（不斷鏈）</td>
+                  </tr>
+                  <tr>
+                    <td class="whitespace-nowrap">第 3 天</td>
+                    <td class="num">12,480 步</td>
+                    <td>是</td>
+                    <td>正常日結</td>
+                    <td class="font-semibold text-ink whitespace-nowrap">2 / 3 日</td>
+                  </tr>
+                  <tr>
+                    <td class="whitespace-nowrap">第 4 天</td>
+                    <td class="num">12,150 步</td>
+                    <td>是</td>
+                    <td>正常日結，點擊「渡劫突破」</td>
+                    <td class="font-bold text-gold whitespace-nowrap">3 / 3 日（試煉完成！）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">6.4 服用「神識丹」與施用「育靈露」</h3>
+            <p class="mt-2 text-sm text-muted">兩者皆須在 <strong class="font-semibold text-ink">「行囊與煉丹 ＞ 丹藥」</strong> 分區中操作：</p>
+            <ol class="mt-2.5 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li>
+                <strong class="font-semibold text-ink">神識丹：</strong>點擊 <strong class="font-semibold text-ink">「服用神識丹」</strong>。生效期間，「行囊與煉丹」會顯示剩餘時間倒數，「修行」首頁與「山河圖」頂部也會出現 <code class="rounded bg-ink/8 px-1.5 py-0.5 text-xs">神識 +20m</code>／<code class="rounded bg-ink/8 px-1.5 py-0.5 text-xs">(+20)</code> 標記。再次服用可接續延長時間，總上限 <strong class="font-semibold text-ink">4 小時</strong>（剩餘達 <strong class="font-semibold text-ink">3 小時 59 分</strong>以上時會暫時鎖定，避免浪費）。<span class="text-muted">（示範模式不開放服用神識丹。）</span>
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">育靈露：</strong>點擊育靈露卡片上的 <strong class="font-semibold text-ink">「選擇溫養目標」</strong>，即會開啟 <strong class="font-semibold text-ink">「育靈露溫養」</strong> 視窗，畫面列出您所有的 <strong class="font-semibold text-ink">「本命洞府（聚靈 +1 日）」</strong> 以及累積最高的前 <strong class="font-semibold text-ink">15 塊</strong> <strong class="font-semibold text-ink">「溫養地塊（溫養 +2 日）」</strong>。挑選想加速演化的目標，點擊右側 <strong class="font-semibold text-ink">「溫養」</strong> 即可完成（每次消耗育靈露 ×1）。<span class="text-muted">（山河圖的「地脈」檢視頁僅供瀏覽進度與規則，施用育靈露請從「行囊與煉丹」進入；示範模式不開放施用。）</span>
+              </li>
+            </ol>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">6.5 三組煉丹配方與熟練度（丹房）</h3>
+            <p class="mt-2 text-sm text-muted">在 <strong class="font-semibold text-ink">「行囊與煉丹 ＞ 丹房」</strong> 中，所有煉製皆 <strong class="font-semibold text-ink">必定成功、無需等待、不消耗修為</strong>；每種配方皆有獨立的<strong class="font-semibold text-ink">每月煉製上限</strong>（依固定修行時區的日曆月重置）：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>煉丹成品</th>
+                    <th class="num">所需靈草</th>
+                    <th class="num">每月上限</th>
+                    <th class="num">獲得熟練度</th>
+                    <th>說明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-ink">護心丹 ×1</td>
+                    <td class="num">10 株</td>
+                    <td class="num">2 次／月</td>
+                    <td class="num text-gold font-semibold">+10</td>
+                    <td>連續型大境界試煉容錯保底</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">神識丹 ×1</td>
+                    <td class="num">4 株</td>
+                    <td class="num">6 次／月</td>
+                    <td class="num text-gold font-semibold">+6</td>
+                    <td>山河圖神識半徑 2 小時內暫時 +20m</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">育靈露 ×1</td>
+                    <td class="num">6 株</td>
+                    <td class="num">4 次／月</td>
+                    <td class="num text-gold font-semibold">+8</td>
+                    <td>本命洞府聚靈 +1 日或溫養地塊 +2 日</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-tip mt-4">
+              只要材料足夠、本月還有剩餘次數且該丹藥未達持有上限（5 顆），點擊 <strong class="font-semibold text-ink">「開始煉製」</strong> 即可立即成丹。
+            </div>
+
+            <p class="mt-5 text-sm text-ink/90">每次開爐都會累積丹道熟練度，提升 <strong class="font-semibold text-ink">「一爐雙丹」</strong>（一次獲得 2 顆）的機率：</p>
+            <div class="manual-table-wrap mt-2.5">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th>丹道階位</th>
+                    <th class="num">累積熟練度</th>
+                    <th class="num">一爐雙丹機率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-bold text-ink">Lv.1 藥童</td><td class="num">0 ～ 19</td><td class="num font-semibold">8%</td></tr>
+                  <tr><td class="font-bold text-ink">Lv.2 丹徒</td><td class="num">20 ～ 59</td><td class="num font-semibold">14%</td></tr>
+                  <tr><td class="font-bold text-ink">Lv.3 丹師</td><td class="num">60 ～ 139</td><td class="num font-semibold">20%</td></tr>
+                  <tr class="bg-gold/[0.05]"><td class="font-bold text-gold">Lv.4 丹宗</td><td class="num">140 以上</td><td class="num font-bold text-gold">28%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-2.5 text-sm text-muted">
+              若在持有 4/5 顆時開爐恰好觸發「一爐雙丹」，系統會將 1 顆直接放入行囊，多出的 1 顆自動轉入 <strong class="font-semibold text-ink">「待領取獎勵」</strong>，絕不浪費。
+            </p>
+
+            <!-- 截圖占位：IMG-10 與 IMG-11 -->
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div class="screenshot-placeholder">
+                <!-- TODO: 替換為實機截圖 IMG-10 -->
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                  <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-10</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-ink">「行囊與煉丹」分頁（「丹房」視圖）</p>
+                <p class="mt-1 text-xs leading-relaxed text-muted">建議標註：丹道階位進度卡、三組配方卡「開始煉製」與最近流水帳。</p>
+              </div>
+              <div class="screenshot-placeholder">
+                <!-- TODO: 替換為實機截圖 IMG-11 -->
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                  <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-11</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-ink">「育靈露溫養」目標選擇視窗</p>
+                <p class="mt-1 text-xs leading-relaxed text-muted">建議標註：列出本命洞府（+1 日）與前 15 塊溫養地塊（+2 日）及「溫養」按鈕。</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 7 章：山河圖迷霧探索、洞天福地與動態島
+               =============================================================== -->
+          <section id="ch7" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">07</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">山河圖迷霧探索、洞天福地與動態島</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              「山河圖」是一幅與真實世界相連的水墨畫卷。隨著您的腳步與旅途展開，原本被雲霧覆蓋的街道、海岸與山巒會一格一格被神識點亮。
+            </p>
+
+            <h3 class="mt-6 text-base font-bold text-ink sm:text-lg">7.1 開始雲遊開圖與交通支援</h3>
+            <ol class="mt-2.5 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li><strong class="font-semibold text-ink">手動啟動（預設）：</strong>切換至 <strong class="font-semibold text-ink">「山河圖」</strong> 分頁，點擊底部 <strong class="font-semibold text-ink">「授權定位 · 開始雲遊開圖」</strong>（首次需允許「使用 App 期間」定位）或 <strong class="font-semibold text-ink">「開始雲遊開圖」</strong>。想結束時，點擊底部紅色 <strong class="font-semibold text-ink">「停止」</strong> 即可。</li>
+              <li>
+                <strong class="font-semibold text-ink">前景 vs. 背景常駐：</strong>
+                <ul class="mt-1.5 space-y-1.5 pl-4 list-disc marker:text-gold/75">
+                  <li><strong class="font-semibold text-ink">免費版：</strong>支援<strong class="font-semibold text-ink">前景手動雲遊</strong>（切換到其他 App 或鎖定螢幕時會自動暫停，避免無感耗電，回到前景可隨時再按開始）。</li>
+                  <li><strong class="font-semibold text-ink">啟封「太虛萬界圖」後：</strong>支援<strong class="font-semibold text-ink">背景與鎖定畫面持續點亮</strong>，搭配動態島即時進度，也可在 <strong class="font-semibold text-ink">「設定 ＞ 山河圖定位」</strong> 將 <strong class="font-semibold text-ink">「開啟 App 自動雲遊」</strong> 切換為 <strong class="font-semibold text-ink">「開啟」</strong>（預設關閉；開啟後每次打開 App 都會自動展開記錄，但您手動按「停止」後在該次使用期間不會自行重啟）。</li>
+                </ul>
+              </li>
+              <li><strong class="font-semibold text-ink">全交通雲遊與防漂移：</strong>散步、騎車、開車、搭火車或高鐵、乘船甚至搭機（機上有定位訊號時）都能沿途連續點亮迷霧。系統會自動過濾訊號過弱（精度差於 200 公尺）或異常跳躍的點位；若超過 <strong class="font-semibold text-ink">5 分鐘</strong>未收到新訊號，會自動斷開線段，避免地圖上出現橫跨數公里的雜亂直線。</li>
+              <li><strong class="font-semibold text-ink">示範模式搶先體驗：</strong>在示範模式下，山河圖預設以台北 <strong class="font-semibold text-ink">大安森林公園環園步道</strong>（24 站點）供您體驗，點擊底部 <strong class="font-semibold text-ink">「模擬漫步開圖」／「暫停模擬漫步」</strong> 即可觀看迷霧逐格散開、勝境點亮與動態島效果，且可體驗全部進階圖層與卷軸功能（不包含 iCloud 同步）。</li>
+            </ol>
+
+            <!-- 實機截圖：IMG-12 -->
+            <figure class="mx-auto mt-6 flex max-w-md flex-col items-center rounded-2xl border border-gold/15 bg-paper-light/70 p-5 text-center">
+              <div class="iphone-frame">
+                <div class="iphone-screen">
+                  <div class="iphone-island" aria-hidden="true"></div>
+                  <img src="screenshots/shanhe.jpg" alt="《步行修仙》山河圖實機截圖：水墨雲霧開圖、洞府勝境標記與地脈加成" class="block h-full w-full object-cover object-top" loading="lazy" />
+                  <div class="iphone-home-bar" aria-hidden="true"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 text-xs leading-relaxed text-muted">
+                <span class="mr-1.5 rounded bg-gold/12 px-1.5 py-0.5 font-semibold text-gold">IMG-12</span>
+                「山河圖」實機畫面（頂部戰績、四大快速功能列、右側懸浮工具與底部雲遊列）
+              </figcaption>
+            </figure>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">7.2 探索評級與境界神識半徑</h3>
+            <p class="mt-2 text-sm text-muted">頂部資訊卡會即時顯示 <strong class="font-semibold text-ink">已開疆域</strong>、<strong class="font-semibold text-ink">點亮靈格</strong>、<strong class="font-semibold text-ink">雲遊里程</strong> 與 <strong class="font-semibold text-ink">探索評級</strong>：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th>已開疆域面積</th>
+                    <th>探索評級稱號</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="tabular-nums">未滿 0.02 km²</td><td class="font-semibold text-ink">初窺門徑</td></tr>
+                  <tr><td class="tabular-nums">0.02 ～ 未滿 0.1 km²</td><td class="font-semibold text-ink">步履初開</td></tr>
+                  <tr><td class="tabular-nums">0.1 ～ 未滿 0.5 km²</td><td class="font-semibold text-ink">踏遍鄉里</td></tr>
+                  <tr><td class="tabular-nums">0.5 ～ 未滿 2.0 km²</td><td class="font-semibold text-ink">遊歷四方</td></tr>
+                  <tr><td class="tabular-nums">2.0 ～ 未滿 10.0 km²</td><td class="font-semibold text-ink">縱橫山河</td></tr>
+                  <tr><td class="tabular-nums">10.0 ～ 未滿 50.0 km²</td><td class="font-semibold text-ink">踏破九州</td></tr>
+                  <tr class="bg-gold/[0.05]"><td class="tabular-nums font-bold text-gold">50.0 km² 以上</td><td class="font-bold text-gold">寰宇在握</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/90">
+              神識一次能撥開的迷霧半徑，會隨境界提升而變廣（每升一大境界群組 <strong class="font-semibold text-ink">+2 公尺</strong>）：從凡人 <strong class="font-semibold text-ink">3 公尺</strong>一路擴展到道祖 <strong class="font-semibold text-ink">33 公尺</strong>（完整 16 階見 <a href="#ch4" class="text-gold underline decoration-gold/35 underline-offset-2 hover:text-ink">第 4.1 節對照表</a>）。歷經輪迴轉世後永久保留 <strong class="font-semibold text-ink">33 公尺</strong>；服用「神識丹」後則可再額外 <strong class="font-semibold text-gold">+20 公尺</strong>。
+            </p>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">7.3 右側懸浮工具列（6 項）</h3>
+            <ol class="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li><strong class="font-semibold text-ink">定位目前位置</strong>（箭頭圖示）：將地圖迅速移回您目前或最後記錄的位置。</li>
+              <li><strong class="font-semibold text-ink">迷霧濃度切換</strong>（雲霧圖示）：循環切換 <strong class="font-semibold text-ink">「濃霧」</strong>（免費可用）、<strong class="font-semibold text-ink">「輕嵐」</strong>、<strong class="font-semibold text-ink">「透視」</strong>（後兩項需太虛萬界圖）。</li>
+              <li><strong class="font-semibold text-ink">地圖圖層切換</strong>（地球圖示）：循環切換 <strong class="font-semibold text-ink">「標準」</strong>（免費可用）、<strong class="font-semibold text-ink">「衛星」</strong>、<strong class="font-semibold text-ink">「純衛星」</strong>（衛星圖層需太虛萬界圖）。</li>
+              <li><strong class="font-semibold text-ink">「勝境」標記開關：</strong>顯示或隱藏地圖上的山河勝境地標。</li>
+              <li><strong class="font-semibold text-ink">「地脈」光暈開關：</strong>顯示或隱藏地圖上的地脈溫養光暈與萌芽框。</li>
+              <li><strong class="font-semibold text-ink">山河圖說明</strong>（<code>i</code> 圖示）：瀏覽機制重點、目前與下一大境界之神識半徑對照，以及最下方的資料管理按鈕——正式模式為 <strong class="font-semibold text-ink">「清除本機迷霧紀錄」</strong>（需二次確認且無法復原），示範模式為 <strong class="font-semibold text-ink">「重設示範迷霧」</strong>。</li>
+            </ol>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">7.4 動態島與鎖定畫面即時動態</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">啟封「太虛萬界圖」（或於示範模式模擬漫步）時，支援動態島與即時動態的 iPhone 會在鎖定畫面及螢幕頂部同步呈現雲遊實況：</p>
+            <ul class="mt-2.5 space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">鎖定畫面卡片：</strong>顯示目前境界與神識半徑、<strong class="font-semibold text-ink">本次新點亮</strong>格數、<strong class="font-semibold text-ink">本次里程</strong>、<strong class="font-semibold text-ink">雲遊時長</strong>、已開疆域與探索評級，以及最新感應到的九州、勝境或地脈提醒。</li>
+              <li><strong class="font-semibold text-ink">動態島（精簡／展開）：</strong>收合時顯示地圖圖示與 <code>+新格數</code>；長按展開可檢視境界、里程、時長與最新發現提示。</li>
+              <li><strong class="font-semibold text-ink">快捷操作：</strong>點擊即時動態本體可直接跳回「山河圖」；點擊紅色 <strong class="font-semibold text-ink">「結束」</strong> 按鈕，<strong class="font-semibold text-ink">不需打開 App 就能一鍵停止背景定位並關閉動態島</strong>。</li>
+            </ul>
+            <div class="callout callout-tip mt-4">
+              <strong class="font-semibold text-gold">小提醒：</strong>若您在前景雲遊「進行中」完成購買啟封「太虛萬界圖」，系統會自動銜接背景常駐記錄與動態島；若未出現即時動態，可前往系統 <strong class="font-semibold text-ink">「設定 ＞ 步行修仙」</strong> 確認已開啟 <strong class="font-semibold text-ink">「即時動態」</strong> 權限。
+            </div>
+
+            <!-- 截圖占位：IMG-13 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-13 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-13</span>
+                <span class="text-ink">動態島（展開態）與鎖定畫面「山河圖 · 雲遊開圖」即時動態卡片</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：即時新點亮格數、本次里程、雲遊時長與紅色「結束」按鈕（iPhone 實機／鎖屏截圖）
+              </p>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">7.5 洞天福地與山河輿圖誌（頂部四大功能）</h3>
+            <p class="mt-2 text-sm text-muted">山河圖頂部資訊卡內橫排四顆快速按鈕，帶您從「走過」昇華為「收藏與溫養」：</p>
+
+            <!-- ① 九州 -->
+            <div class="mt-4 rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+              <h4 class="text-sm font-bold text-ink sm:text-base">① 九州（九州輿圖誌）</h4>
+              <ul class="mt-2 space-y-1.5 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                <li>系統會在<strong class="font-semibold text-ink">本機</strong>將您的探索足跡自動歸納為「國家／地區 → 縣市 → 鄉鎮市區」，記錄首次造訪日、到訪日數與估算覆蓋面積，<strong class="font-semibold text-ink">絕不儲存或上傳您的精確住址與門牌</strong>。</li>
+                <li>點擊任一已展開的區域列，即可將地圖<strong class="font-semibold text-ink">一鍵飛躍定位</strong>至該區；點擊右上角重新整理圖示可立即感應目前所在地區。</li>
+                <li><strong class="font-semibold text-ink">免費版與買斷差異：</strong>免費版可瀏覽總覽統計，並展開與點擊定位最近造訪的 <strong class="font-semibold text-ink">1 個縣市</strong>（其餘縣市照常在本機完整收錄）；啟封「太虛萬界圖」後可展開<strong class="font-semibold text-ink">全部縣市與鄉鎮區明細</strong>（並提供「全部展開／全部收合」切換）。</li>
+              </ul>
+            </div>
+
+            <!-- ② 勝境 · 洞府 -->
+            <div class="mt-4 rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+              <h4 class="text-sm font-bold text-ink sm:text-base">② 勝境 · 洞府（山河勝境與洞府）</h4>
+              <p class="mt-2 text-sm text-ink/90">點擊 <strong class="font-semibold text-ink">「展開神識搜尋附近勝境」</strong>，會搜尋周圍 <strong class="font-semibold text-ink">850 公尺</strong>內最多 <strong class="font-semibold text-ink">15 處</strong> 真實地標，歸類為四大靈韻：</p>
+              <div class="manual-table-wrap mt-3">
+                <table class="manual-table compact">
+                  <thead>
+                    <tr>
+                      <th>勝境類別</th>
+                      <th>屬性</th>
+                      <th>對應日常地標</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="font-semibold text-ink">青木靈山</td><td>木</td><td>公園、國家公園、營地與自然步道</td></tr>
+                    <tr><td class="font-semibold text-ink">玄水靈潭</td><td>水</td><td>海濱、水岸、碼頭等親水區域</td></tr>
+                    <tr><td class="font-semibold text-ink">藏經古閣</td><td>悟道</td><td>圖書館、博物館、大學校園書院</td></tr>
+                    <tr><td class="font-semibold text-ink">靈韻名勝</td><td>金土</td><td>藝文場所、劇院與特色地標名勝</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="mt-3 space-y-1.5 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                <li><strong class="font-semibold text-ink">點亮與自動回訪：</strong>當該勝境所在處已被迷霧點亮，或距離您 <strong class="font-semibold text-ink">300 公尺以內</strong>時，即可點擊 <strong class="font-semibold text-ink">「感應點亮」</strong> 收錄至勝境圖鑑；日後雲遊經過已點亮勝境 <strong class="font-semibold text-ink">150 公尺以內</strong>，系統會自動感應為當日回訪！</li>
+                <li><strong class="font-semibold text-ink">立為本命洞府：</strong>免費版上限 <strong class="font-semibold text-ink">1 座</strong>；啟封「太虛萬界圖」可擴充至 <strong class="font-semibold text-ink">3 座</strong>，並可點 <strong class="font-semibold text-ink">「賜名」</strong> 題寫最多 <strong class="font-semibold text-ink">30 字</strong> 的專屬洞府雅號（留空按確定即可恢復原名）。</li>
+              </ul>
+              <p class="mt-3 text-xs font-semibold text-muted">五階洞府晉升（依回訪／聚靈日數累積，每日每座最多 +1 日，亦可施用育靈露加速）：</p>
+              <div class="manual-table-wrap mt-2">
+                <table class="manual-table compact">
+                  <thead>
+                    <tr>
+                      <th>洞府階級</th>
+                      <th>稱號</th>
+                      <th class="num">累積回訪／聚靈日數</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Lv.1</td><td class="font-semibold text-ink">初立草廬</td><td class="num">1 ～ 2 日</td></tr>
+                    <tr><td>Lv.2</td><td class="font-semibold text-ink">聚靈小築</td><td class="num">3 ～ 6 日</td></tr>
+                    <tr><td>Lv.3</td><td class="font-semibold text-ink">清幽別院</td><td class="num">7 ～ 14 日</td></tr>
+                    <tr><td>Lv.4</td><td class="font-semibold text-ink">雲深仙居</td><td class="num">15 ～ 29 日</td></tr>
+                    <tr class="bg-gold/[0.05]"><td>Lv.5</td><td class="font-bold text-gold">太清仙府</td><td class="num font-bold text-gold">30 日以上</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ③ 地脈 -->
+            <div class="mt-4 rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+              <h4 class="text-sm font-bold text-ink sm:text-base">③ 地脈（地脈溫養）</h4>
+              <p class="mt-2 text-sm leading-relaxed text-ink/90">
+                當您真實步行重複經過同一處熟悉街區或公園步道（約 <code>138 × 138</code> 公尺之地塊，需良好定位訊號與步行狀態驗證，每地塊每日最多累計 <strong class="font-semibold text-ink">1 次</strong>溫養），這片土地便會慢慢孕育出靈氣：
+              </p>
+              <div class="manual-table-wrap mt-3">
+                <table class="manual-table">
+                  <thead>
+                    <tr>
+                      <th>地脈品階</th>
+                      <th class="num">累積溫養日數</th>
+                      <th class="num">基礎修為加成</th>
+                      <th>地圖光暈與可用資格</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="font-semibold text-ink">凡塵地</td><td class="num">0 ～ 14 日</td><td class="num">+0%</td><td>皆可累積（滿 <strong class="font-semibold text-ink">3 日</strong>起預設顯示淺青虛線萌芽框，可於地脈頁開關）</td></tr>
+                    <tr><td class="font-semibold text-ink">靈眼</td><td class="num">15 ～ 59 日</td><td class="num font-bold text-ink">+3%</td><td>翡翠青綠光暈（<strong class="font-semibold text-ink">免費版生效上限</strong>）</td></tr>
+                    <tr class="bg-gold/[0.04]"><td class="font-semibold text-gold">福地</td><td class="num">60 ～ 179 日</td><td class="num font-bold text-gold">+5%</td><td>鎏金光暈（需啟封「太虛萬界圖」）</td></tr>
+                    <tr class="bg-gold/[0.04]"><td class="font-semibold text-gold">洞天</td><td class="num">180 ～ 364 日</td><td class="num font-bold text-gold">+8%</td><td>紫韻光暈（需啟封「太虛萬界圖」）</td></tr>
+                    <tr class="bg-gold/[0.06]"><td class="font-bold text-gold">小世界</td><td class="num font-bold">365 日以上</td><td class="num font-bold text-cinnabar">+10%</td><td>霞金硃紅光暈（需啟封「太虛萬界圖」）</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="mt-3 space-y-1.5 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                <li><strong class="font-semibold text-ink">每日啟動條件：</strong>只要當日在「靈眼」以上地塊及其周圍 <strong class="font-semibold text-ink">150 公尺</strong>範圍內真實步行累計達 <strong class="font-semibold text-ink">150 公尺</strong>，當日步數的基礎修為即會自動獲得對應的百分比加成（若同時符合多階，自動取最高品階）。</li>
+                <li><strong class="font-semibold text-ink">日數永遠不白費：</strong>即使尚未啟封「太虛萬界圖」，超過 15 日後的每一次散步溫養日數仍會完整累計保留；未來啟封時立刻解鎖對應光暈與更高加成！</li>
+                <li><strong class="font-semibold text-ink">查看與定位：</strong>在地脈頁可點 <strong class="font-semibold text-ink">「查看溫養規則」</strong>、切換 <strong class="font-semibold text-ink">「地圖顯示養成中地塊（3～14 日虛線框）」</strong>、依五階篩選，以及點擊排行任一地塊飛躍定位。（欲使用「育靈露」加速溫養，請至 <strong class="font-semibold text-ink">「行囊與煉丹 ＞ 丹藥 ＞ 選擇溫養目標」</strong>。）</li>
+              </ul>
+            </div>
+
+            <!-- ④ 卷軸 -->
+            <div class="mt-4 rounded-2xl border border-gold/18 bg-paper-light/80 p-5">
+              <h4 class="text-sm font-bold text-ink sm:text-base">④ 卷軸（山河雲遊卷軸）</h4>
+              <ul class="mt-2 space-y-1.5 pl-4 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+                <li>將您的探索評級、境界稱號、已開疆域、雲遊里程、九州區數、勝境數與水墨足跡輪廓繪製成一張雅緻的直式水墨捲軸海報——<strong class="font-semibold text-ink">完全隱藏街道名稱、經緯度與精確住址</strong>，安心分享！</li>
+                <li>可切換取景範圍（<strong class="font-semibold text-ink">「主力疆域」／「全圖足跡」</strong>），若有本命洞府還能開關 <strong class="font-semibold text-ink">「於卷軸顯示主洞府雅號」</strong>。</li>
+                <li><strong class="font-semibold text-ink">免費版</strong>可即時預覽捲軸效果；啟封 <strong class="font-semibold text-ink">「太虛萬界圖」</strong> 後點擊 <strong class="font-semibold text-ink">「分享或儲存水墨卷軸」</strong>，即可匯出高清無浮水印圖片。</li>
+              </ul>
+            </div>
+
+            <!-- 截圖占位：IMG-14 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-14 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-14</span>
+                <span class="text-ink">四大互動功能拼圖：九州輿圖誌／山河勝境與洞府／地脈溫養／山河雲遊卷軸海報</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：九州點擊定位、「展開神識搜尋附近勝境」、地脈五階篩選與「分享或儲存水墨卷軸」按鈕（四格併排展示）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 8 章：主角形象客製化
+               =============================================================== -->
+          <section id="ch8" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">08</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">主角形象客製化</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              您可以將「修行」首頁的主角水墨插畫，換成自己喜愛的角色立繪或紀念人像，讓每天打開 App 都更有歸屬感。
+            </p>
+
+            <h3 class="mt-6 text-base font-bold text-ink sm:text-lg">8.1 更換與還原步驟</h3>
+            <ol class="mt-2.5 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li><strong class="font-semibold text-ink">開啟頁面：</strong>點擊「修行」首頁右上角 <strong class="font-semibold text-ink">「自訂形象」</strong>，或前往 <strong class="font-semibold text-ink">「設定 ＞ 修行與資料 ＞ 主人公畫面客製化」</strong>。</li>
+              <li>
+                <strong class="font-semibold text-ink">匯入圖片（二擇一）：</strong>
+                <ul class="mt-1.5 space-y-1.5 pl-4 list-disc marker:text-gold/75">
+                  <li><strong class="font-semibold text-ink">「從檔案匯入（推薦透明 PNG）」：</strong>先將去背透明背景的 PNG 圖片存進 iPhone 的「檔案」App 再匯入，能最完整保留透明背景，自然融入宣紙底色。</li>
+                  <li><strong class="font-semibold text-ink">「從照片圖庫選取圖片」：</strong>直接從「照片」相簿挑選喜歡的圖片。</li>
+                </ul>
+              </li>
+              <li><strong class="font-semibold text-ink">完成套用：</strong>匯入成功後會立即更新首頁立繪，並於預覽卡顯示目前圖片解析度。</li>
+              <li><strong class="font-semibold text-ink">隨時恢復預設：</strong>若想換回原本的插畫，點擊紅色按鈕 <strong class="font-semibold text-ink">「恢復預設水墨插畫」</strong> 即可。</li>
+            </ol>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">8.2 圖片規格與貼心說明</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th>規格項目</th>
+                    <th>說明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">建議格式</td><td>去背透明背景 PNG（直式構圖搭配首頁宣紙效果最佳）</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">檔案大小上限</td><td><strong class="font-semibold text-ink">20 MB</strong></td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">來源解析度上限</td><td>寬或高不超過 <strong class="font-semibold text-ink">16,384 px</strong></td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">自動處理</td><td>匯入時會自動校正方向並等比縮放至長邊最長 <strong class="font-semibold text-ink">1,600 px</strong>，兼具畫質與流暢度</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">保存與備份</td><td>正式模式下保存於本機並隨加密備份／iCloud 同步；示範模式下僅於當下暫時預覽，不影響正式存檔</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 截圖占位：IMG-15 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-15 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-15</span>
+                <span class="text-ink">「主人公畫面客製化」頁面（上方預覽卡「預設插畫／已自訂」與下方匯入按鈕區）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：「從檔案匯入（推薦透明 PNG）」、「從照片圖庫選取圖片」與「恢復預設水墨插畫」（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 9 章：單機週報、道心札記與 AI 分享
+               =============================================================== -->
+          <section id="ch9" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">09</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">單機週報、道心札記與 AI 分享</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              每走完一週，不妨泡杯茶翻閱自己的修行週報，看看這七天是穩步精進、假日踏青，還是靜養蓄勢。
+            </p>
+
+            <h3 class="mt-6 text-base font-bold text-ink sm:text-lg">9.1 產生方式與查看路徑</h3>
+            <ul class="mt-2.5 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li>週報採 <strong class="font-semibold text-ink">ISO 週次（每週一至週日）</strong> 結算。正式模式下，每週一開啟 App 時會自動為您彙整上週紀錄；即使您數週沒有打開 App，下次開啟時也會貼心補齊遺漏的週次。</li>
+              <li><strong class="font-semibold text-ink">開啟路徑：</strong>前往 <strong class="font-semibold text-ink">「設定 ＞ AI 修行分析（每週日誌） ＞ 查看／分享每週週報」</strong>。</li>
+              <li>在清單頁面可查看目前的 <strong class="font-semibold text-ink">iCloud 容器</strong> 儲存狀態、點擊 <strong class="font-semibold text-ink">「立即檢查並補產週報」</strong>，或點選任一週次進入完整預覽。</li>
+            </ul>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">9.2 九種「本週道評」修行畫像</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th class="w-28">道評畫像</th>
+                    <th>代表意義</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-bold text-gold">道心如磐</td><td>七日全勤達標，步履穩健不輟</td></tr>
+                  <tr><td class="font-bold text-ink">踏遍山河</td><td>本週有新探索地區、新發現勝境，或新點亮 40 格以上迷霧</td></tr>
+                  <tr><td class="font-bold text-ink">元氣漸復</td><td>本週步數較上週顯著回升 20% 以上</td></tr>
+                  <tr><td class="font-bold text-ink">假日雲遊</td><td>週末日均步數明顯高於週間（平日蓄勢、週末舒展行腳）</td></tr>
+                  <tr><td class="font-bold text-ink">勤修日常</td><td>週間日均步數明顯高於週末（規律融入通勤與起居）</td></tr>
+                  <tr><td class="font-bold text-ink">穩步精進</td><td>本週達標 5 日以上，節奏從容</td></tr>
+                  <tr><td class="font-bold text-ink">徐行養氣</td><td>本週達標 3 ～ 4 日，不疾不徐守住節奏</td></tr>
+                  <tr><td class="font-bold text-ink">靜養蓄勢</td><td>本週以休養為主，下週再從輕鬆散步重新起行</td></tr>
+                  <tr><td class="font-semibold text-muted">雲深未記</td><td>本週尚無有效步行紀錄</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">9.3 雙模式預覽、道心札記與三種分享方式</h3>
+            <p class="mt-2 text-sm text-ink/90">點開任一週次後，上方可切換兩種檢視模式：</p>
+            <ul class="mt-2 space-y-1.5 pl-5 text-sm leading-relaxed text-ink/90 list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">「水墨捲軸」：</strong>精美的視覺報表，包含捲首道評卡、七日步履節奏柱狀圖（附「達／護／休／缺」印章）、修行記事與行囊、山河雲遊足跡、與前一週比較，以及本週道心札記。</li>
+              <li><strong class="font-semibold text-ink">「Markdown 原文」：</strong>完整文字版報告，方便直接選取文字或交由 AI 助手閱讀。</li>
+            </ul>
+
+            <div class="mt-4 rounded-2xl border border-gold/18 bg-paper-light/80 p-4 text-sm leading-relaxed text-ink/90">
+              <div class="font-bold text-ink">撰寫「本週道心札記」：</div>
+              <ol class="mt-1.5 list-decimal space-y-1 pl-5 marker:font-semibold marker:text-gold">
+                <li>點擊底部 <strong class="font-semibold text-ink">「道心札記」</strong>（或在捲軸畫面點「寫下札記／編輯札記」）。</li>
+                <li>記下當週生活節奏、天候或心情（例如「連日降雨改走室內，週末去郊山踏青」），字數上限 <strong class="font-semibold text-ink">4,000 字</strong>。</li>
+                <li>點擊 <strong class="font-semibold text-ink">「儲存並更新週報」</strong>，內容便會立即寫入該週週報並保存於本機與加密備份中（想刪除時可點 <strong class="font-semibold text-ink">「清除本週札記」</strong>）。</li>
+              </ol>
+              <p class="mt-2 text-xs text-muted">若 Apple 健康事後補登或校正了該週步數，也能點底部 <strong class="font-semibold text-ink">「重新產生此週報」</strong> 更新為最新數字。</p>
+            </div>
+
+            <p class="mt-5 text-sm font-semibold text-ink">三種分享方式（點擊右上角「分享」選單）：</p>
+            <div class="manual-table-wrap mt-2.5">
+              <table class="manual-table compact">
+                <thead>
+                  <tr>
+                    <th class="w-40">分享選項</th>
+                    <th>用途說明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-ink">複製摘要與 Prompt</td>
+                    <td>一次複製內建繁體中文分析提示詞與本週週報全文，方便貼給 ChatGPT 等 AI 助手請教步行節奏建議（清單頁亦提供 <strong class="font-semibold text-ink">「複製建議 Prompt」</strong>）。為了保護隱私，複製內容僅限本機剪貼簿，且會在 <strong class="font-semibold text-ink">5 分鐘（300 秒）</strong> 後自動失效。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">分享長圖</td>
+                    <td>將「水墨捲軸」輸出成高清直式 PNG 長圖，直接儲存相簿或傳給親友分享。</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink">分享 Markdown</td>
+                    <td>透過 iOS 分享選單將 <code>.md</code> 檔案傳送出去，或先「儲存到檔案」後自行附加給外部工具。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-tip mt-4">
+              <strong class="font-semibold text-gold">隱私安心保證：</strong>週報內容僅包含彙整後的每日步數、境界變化、行囊摘要、高階山河摘要（行政區與勝境名稱）及您親筆撰寫的「本週道心札記」，<strong class="font-semibold text-ink">絕不包含姓名、精確經緯度、住址或 Apple 健康原始樣本</strong>。在您主動分享之前，不會傳送給任何 AI 服務。
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">9.4 週報儲存與單獨清除</h3>
+            <ul class="mt-2.5 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">儲存狀態：</strong>未開啟 App 內「iCloud 自動同步」時，週報僅存於本機；開啟後，系統會同步一份純文字 <code>.md</code> 週報副本至您個人的 iCloud Drive 容器，方便隨時從「檔案」取用。</li>
+              <li><strong class="font-semibold text-ink">單獨清除週報：</strong>若只想清理已產出的週報檔案，請前往 <strong class="font-semibold text-ink">「設定 ＞ AI 修行分析（每週日誌）」</strong> 點擊 <strong class="font-semibold text-ink">「清除本機週報檔案」</strong> → <strong class="font-semibold text-ink">「清除週報」</strong>。此動作僅刪除週報檔案與索引，<strong class="font-semibold text-ink">不會影響您的修為、境界、行囊或已寫下的道心札記</strong>。</li>
+            </ul>
+
+            <!-- 截圖占位：IMG-16 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-16 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-16</span>
+                <span class="text-ink">「每週修行日誌」預覽畫面（「水墨捲軸」模式、右上角「分享」選單與「道心札記」編輯視窗）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：「水墨捲軸／Markdown 原文」切換、三種分享選項與「儲存並更新週報」按鈕（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 10 章：端對端加密備份與 iCloud 同步
+               =============================================================== -->
+          <section id="ch10" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">10</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">端對端加密備份與 iCloud 同步</h2>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              為了守護您日復一日走來的珍貴紀錄，《步行修仙》提供三層相互獨立的保護機制。請前往 <strong class="font-semibold text-ink">「設定 ＞ 修行與資料 ＞ 備份與 iCloud 同步」</strong> 管理。
+            </p>
+
+            <h3 class="mt-6 text-base font-bold text-ink sm:text-lg">10.1 三層備份保護總表</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table wide">
+                <thead>
+                  <tr>
+                    <th>保護層級</th>
+                    <th>費用與預設狀態</th>
+                    <th>保留份數與時機</th>
+                    <th>保護範圍</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">本機自動備份</td>
+                    <td><strong class="font-semibold text-ink">免費</strong>・預設自動運作</td>
+                    <td>一般備份保留最新 <strong class="font-semibold text-ink">7 份</strong>；每次還原前另自動留存 <strong class="font-semibold text-ink">3 份</strong>「還原前保護」備份（亦可隨時點 <strong class="font-semibold text-ink">「立即建立本機備份」</strong>）</td>
+                    <td>修行進度、境界試煉、行囊、週報索引、札記、山河圖迷霧與洞天福地、自訂立繪</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">iCloud 自動同步</td>
+                    <td>主體 <strong class="font-semibold text-ink">免費</strong>（山河圖同步需太虛萬界圖）・<strong class="font-semibold text-ink">預設關閉</strong></td>
+                    <td>雲端保留最新同步快照＋最新 <strong class="font-semibold text-ink">5 份</strong>歷史快照（亦可隨時點 <strong class="font-semibold text-ink">「立即與 iCloud 同步」</strong>）</td>
+                    <td>以系統鑰匙圈專屬隨機金鑰端對端加密，同步至您個人的 iCloud 空間</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-ink whitespace-nowrap">加密單檔匯出<br /><span class="text-xs font-normal text-muted">（<code>.wcbak</code>）</span></td>
+                    <td><strong class="font-semibold text-ink">免費</strong>・手動匯出／匯入</td>
+                    <td>依您自行保存的位置與份數（單檔匯入上限 <strong class="font-semibold text-ink">50 MB</strong>）</td>
+                    <td>以自設密碼（至少 <strong class="font-semibold text-ink">8 個字元</strong>）高強度加密成單一檔案，涵蓋完整修行、山河圖與立繪</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">10.2 開啟 iCloud 同步與跨裝置注意事項</h3>
+            <ol class="mt-2.5 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] marker:font-semibold marker:text-gold">
+              <li>進入 <strong class="font-semibold text-ink">「備份與 iCloud 同步」</strong>，開啟 <strong class="font-semibold text-ink">「啟用 iCloud 自動同步」</strong>。</li>
+              <li>若希望一併將山河圖迷霧與洞天福地加密同步至雲端，請確認已啟封 <strong class="font-semibold text-ink">「太虛萬界圖」</strong>，再開啟 <strong class="font-semibold text-ink">「同步山河圖迷霧與足跡」</strong>（免費版仍可完整享有本機自動備份與手動 <code>.wcbak</code> 加密檔匯出）。</li>
+              <li>
+                <strong class="font-semibold text-ink">跨裝置還原必讀：</strong>
+                <ul class="mt-1.5 space-y-1.5 pl-4 list-disc marker:text-gold/75">
+                  <li>使用 iCloud 同步換新手機時，<strong class="font-semibold text-ink">兩台 iPhone 必須登入同一個 Apple 帳號</strong>，並且都在系統 <strong class="font-semibold text-ink">「設定 ＞ Apple 帳號 ＞ iCloud ＞ 密碼與鑰匙圈」</strong> 開啟 <strong class="font-semibold text-ink">iCloud 鑰匙圈</strong>同步，新手機才能取得您的專屬解密金鑰，並在首次引導時自動出現 <strong class="font-semibold text-ink">「從 iCloud 恢復修行與山河圖」</strong>。</li>
+                  <li>若您平常<strong class="font-semibold text-ink">沒有開啟 iCloud 鑰匙圈</strong>，建議改用 <code>.wcbak</code> 加密單檔匯出／匯入搭配自設密碼來進行跨機移轉或長期封存！</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="callout callout-warn mt-4">
+              <strong class="font-semibold text-cinnabar">密碼保存提醒：</strong>匯出 <code>.wcbak</code> 加密單檔時設定的密碼（至少 8 個字元）<strong class="font-semibold text-ink">不會儲存也不會上傳，開發團隊無法代為查詢或重設</strong>。忘記密碼將無法解開該份備份檔，請務必妥善記錄於密碼管理器中。
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">10.3 「合併還原」與「完整覆蓋還原」怎麼選？</h3>
+            <p class="mt-2 text-sm text-muted">在 <strong class="font-semibold text-ink">「備份紀錄（點擊可還原）」</strong> 點選任一筆備份（或透過 <strong class="font-semibold text-ink">「從備份檔案匯入還原」</strong> 解密 <code>.wcbak</code>）時，系統會讓您選擇還原方式，並在執行前<strong class="font-semibold text-ink">自動先建立一份「還原前保護」備份</strong>，讓您沒有後顧之憂：</p>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>項目</th>
+                    <th>合併還原（推薦）</th>
+                    <th>完整覆蓋還原</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">適合情境</td><td>換機接續、雙端進度整合、不想遺失近期新增的步數或開圖</td><td>確定要把目前所有進度退回該備份時間點</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">每日步數與修為</td><td>優先採已結算紀錄；同狀態取步數較高者並重算修為</td><td>完整退回備份當時紀錄</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">境界、試煉、成就與行囊</td><td>取兩端最高進度與聯集去重，並依流水重算道具餘額</td><td>完整退回備份當時狀態</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">山河圖迷霧與洞天福地</td><td>已開格數取聯集、里程取較高，九州／勝境／洞府／地脈無損合併</td><td>完整退回備份當時狀態</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">自訂主人公立繪</td><td>若目前手機已有自訂圖，會保留現有圖片不覆蓋</td><td>完整套用備份狀態（若該備份無自訂圖，會恢復預設插畫）</td></tr>
+                  <tr><td class="font-semibold text-ink whitespace-nowrap">Apple 健康原始資料</td><td><strong class="font-semibold text-ink">完全不動</strong></td><td><strong class="font-semibold text-ink">完全不動</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">10.4 資料完整性檢查與異常自動保護</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+              頁面下方的 <strong class="font-semibold text-ink">「資料完整性狀態」</strong> 會顯示目前 <strong class="font-semibold text-ink">修行資料庫</strong>、<strong class="font-semibold text-ink">備份加密保護</strong> 與 <strong class="font-semibold text-ink">山河圖存檔</strong> 的健康狀態（可點 <strong class="font-semibold text-ink">「重新整理備份清單與狀態」</strong>）。
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+              若某天不小心遇到本機檔案損壞，系統會自動隔離異常檔案並嘗試從備份修復；萬一連備份也無法使用，系統會立刻進入 <strong class="font-semibold text-ink">「唯讀保護中」</strong> 並跳出 <strong class="font-semibold text-ink">「存檔與備份提示」</strong> 視窗，暫時鎖定寫入以免覆蓋掉您珍貴的足跡，引導您來到本頁安全還原。
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              若想清理雲端空間，可點擊底部的 <strong class="font-semibold text-ink">「清除 iCloud 雲端同步與備份」</strong>——放心，這只會清除個人 iCloud 中的同步快照與歷史備份，<strong class="font-semibold text-ink">不會刪除手機上的本機紀錄與每週週報</strong>。
+            </p>
+
+            <!-- 截圖占位：IMG-17 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-17 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-17</span>
+                <span class="text-ink">「備份與 iCloud 同步」頁面（iCloud 同步開關、.wcbak 匯出匯入、備份紀錄清單與資料完整性狀態）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：「同步山河圖迷霧與足跡」、「匯出加密單檔備份（.wcbak）」、「合併還原／完整覆蓋還原」選項（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 11 章：「太虛萬界圖」一次買斷說明
+               =============================================================== -->
+          <section id="ch11" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+              <span class="chapter-badge">11</span>
+              <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">「太虛萬界圖」一次買斷說明</h2>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="seal-stamp rounded-md px-2.5 py-0.5 text-xs">一次買斷・永久擁有</span>
+              <span class="rounded-full border border-gold/25 bg-gold/10 px-3 py-0.5 text-xs font-semibold text-gold">無自動續費訂閱</span>
+              <span class="rounded-full border border-ink/15 bg-white/80 px-3 py-0.5 text-xs font-semibold text-ink tabular-nums">台灣區參考售價 NT$190</span>
+            </div>
+
+            <p class="mt-4 text-[15px] leading-relaxed text-ink/90">
+              <strong class="font-semibold text-ink">「太虛萬界圖」</strong> 是《步行修仙》唯一的可選付費項目，採 <strong class="font-semibold text-ink">App Store 一次性買斷（台灣區參考售價 <code>NT$190</code>，實際金額以 App Store 顯示當地幣別為準）</strong>——<strong class="font-semibold text-ink">買一次、永久擁有、沒有自動續費訂閱</strong>。
+            </p>
+
+            <div class="callout callout-health mt-4">
+              <strong class="font-semibold text-ink">我們的公平承諾：</strong>主線步行轉修為、<strong class="font-semibold text-ink">112 階凡仙境界</strong>、輪迴轉世、15 大天道／養氣試煉、77 項功業成就、44 款榮譽稱號、行囊與三種丹藥煉丹房、歷練四段圖表、單機週報、主角形象客製化，以及本機自動備份與 <code>.wcbak</code> 加密匯出，<strong class="font-semibold text-ink">全部永久免費</strong>！未啟封前您累積的山河圖足跡、九州地區與地脈溫養日數皆完整保留，啟封後立即解鎖生效。
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">11.1 免費版 vs.「太虛萬界圖」七大權益對照表</h3>
+            <div class="manual-table-wrap mt-3">
+              <table class="manual-table">
+                <thead>
+                  <tr>
+                    <th>功能項目</th>
+                    <th>免費版</th>
+                    <th class="bg-gold/[0.08] text-gold">太虛萬界圖（一次買斷）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-semibold text-ink">背景常駐雲遊與動態島</td>
+                    <td>僅前景手動雲遊（切背景自動暫停）</td>
+                    <td class="bg-gold/[0.03]">背景與鎖定畫面持續點亮、動態島一鍵結束，並可開啟「開啟 App 自動雲遊」</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">衛星圖層與透視迷霧切換</td>
+                    <td>標準圖層＋濃霧</td>
+                    <td class="bg-gold/[0.03]">自由切換 <strong class="font-semibold text-ink">衛星／純衛星／標準</strong> 圖層，以及 <strong class="font-semibold text-ink">濃霧／輕嵐／透視</strong> 三段濃度</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">完整九州輿圖誌</td>
+                    <td>總覽統計＋最近造訪 <strong class="font-semibold text-ink">1 個縣市</strong>明細與點擊定位</td>
+                    <td class="bg-gold/[0.03]">展開<strong class="font-semibold text-ink">全部縣市與鄉鎮區明細</strong>並點擊飛躍定位</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">本命洞府與賜名</td>
+                    <td>上限 <strong class="font-semibold text-ink">1 座</strong></td>
+                    <td class="bg-gold/[0.03]">上限擴充至 <strong class="font-semibold text-gold">3 座</strong>，並可題寫最多 <strong class="font-semibold text-ink">30 字</strong>專屬洞府雅號</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">地脈高階演化</td>
+                    <td>生效上限 <strong class="font-semibold text-ink">「靈眼 +3%」</strong>（日數照常完整累計）</td>
+                    <td class="bg-gold/[0.03]">解鎖 <strong class="font-semibold text-gold">「福地 +5%」、「洞天 +8%」、「小世界 +10%」</strong> 高階光暈與修為加持</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">山河雲遊卷軸高清匯出</td>
+                    <td>即時預覽水墨卷軸</td>
+                    <td class="bg-gold/[0.03]">一鍵匯出並分享高清無浮水印圖卡</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold text-ink">私有 iCloud 山河圖加密同步</td>
+                    <td>本機自動備份與 <code>.wcbak</code> 加密單檔匯出完全免費</td>
+                    <td class="bg-gold/[0.03]">開啟個人 iCloud 迷霧、九州與洞府端對端加密同步</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-7 text-base font-bold text-ink sm:text-lg">11.2 購買與恢復購買方式</h3>
+            <ul class="mt-2.5 space-y-2 pl-5 text-sm leading-relaxed text-ink/90 sm:text-[15px] list-disc marker:text-gold">
+              <li><strong class="font-semibold text-ink">前往啟封：</strong>在 <strong class="font-semibold text-ink">「設定 ＞ 太虛萬界圖」</strong> 點擊 <strong class="font-semibold text-ink">「啟封『太虛萬界圖』」</strong>，或在「山河圖」點擊右上角紅色 <strong class="font-semibold text-ink">「太虛萬界圖」</strong> 膠囊（或任一帶有鎖頭的進階功能）開啟介紹頁，再點 <strong class="font-semibold text-ink">「立即啟封 太虛萬界圖（NT$190）」</strong> 透過 App Store 結帳即可。</li>
+              <li><strong class="font-semibold text-ink">換機或重裝恢復購買：</strong>登入當初購買的同一個 Apple 帳號，點擊 <strong class="font-semibold text-ink">「恢復購買（Restore Purchases）」</strong>，即可立即恢復永久資格。平時即使離線開啟 App，系統也會妥善記住您的啟封狀態。</li>
+            </ul>
+
+            <!-- 截圖占位：IMG-18 -->
+            <div class="screenshot-placeholder mt-5">
+              <!-- TODO: 替換為實機截圖 IMG-18 -->
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold">
+                <span class="rounded-md bg-gold/12 px-2 py-0.5 tracking-wider">截圖占位 · IMG-18</span>
+                <span class="text-ink">「太虛萬界圖」一次買斷說明頁（包含 7 項功能列表、價格按鈕與「恢復購買」入口）</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                建議標註：「一次買斷・永久擁有」、「無訂閱續費」徽章與「恢復購買（Restore Purchases）」（iPhone 直式截圖）
+              </p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               第 12 章：常見問題 FAQ（與官網一致之手風琴互動）
+               =============================================================== -->
+          <section id="ch12" class="chapter-section ink-card rounded-3xl p-6 shadow-soft sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="chapter-badge">12</span>
+                <h2 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">常見問題 FAQ</h2>
+              </div>
+              <div class="no-print flex items-center gap-2 text-xs">
+                <button id="faq-expand-all" type="button" class="rounded-full border border-gold/25 bg-white/80 px-3 py-1 font-medium text-gold transition-colors hover:bg-gold/10">全部展開</button>
+                <button id="faq-collapse-all" type="button" class="rounded-full border border-gold/25 bg-white/80 px-3 py-1 font-medium text-muted transition-colors hover:bg-gold/10 hover:text-ink">全部收合</button>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3" id="faq-list">
+              <details id="faq-1" class="faq-item ink-card group rounded-2xl" open>
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q1</span>為什麼首頁顯示「尚未讀取到 Apple 健康步數」，或步數一直沒有更新？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  請依序確認：① 是否仍處於 <strong class="font-semibold text-ink">「示範模式」</strong>（首頁會出現紅色「示範模式」印章，須至「設定」切換為正式修行）；② 前往 iPhone 系統 <strong class="font-semibold text-ink">「設定 ＞ 隱私權與安全性 ＞ 健康 ＞ 步行修仙」</strong>，確認已開啟 <strong class="font-semibold text-ink">「步數」</strong> 讀取權限；③ 回到 App 下拉首頁或點擊 <strong class="font-semibold text-ink">「同步健康步數」</strong>。若同時配戴 Apple Watch，系統會自動合併去重，無須擔心重複計算。
+                </div>
+              </details>
+
+              <details id="faq-2" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q2</span>剛開始使用時，昨天的步數為什麼沒有換成修為？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  《步行修仙》從您<strong class="font-semibold text-ink">完成授權的當天</strong>起算修為（當天從 00:00 起已走的步數都會計入），授權日之前的過往歷史步數不會追溯換算修為，以免一開局就跳過初期的養成樂趣。不過您仍可在 <strong class="font-semibold text-ink">「歷練」</strong> 分頁的圖表中回顧過往的健康步數。
+                </div>
+              </details>
+
+              <details id="faq-3" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q3</span>為什麼昨天的修為突然稍微變高或變低了？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  若 Apple 健康事後補登、合併了手錶步數，或修正／刪除了某筆重複步數，App 在下次同步時會重新對帳該日修為。這只是忠實反映健康資料校正，並非扣分懲罰；而且<strong class="font-semibold text-ink">已正式突破的大境界永遠不會倒退</strong>。
+                </div>
+              </details>
+
+              <details id="faq-4" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q4</span>生病、下雨或工作忙碌沒空走路怎麼辦？會扣修為或掉境界嗎？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  <strong class="font-semibold text-ink">完全不會。</strong>休息日不會扣修為，也不會讓境界倒退。若遇上大境界試煉，您可以安心選擇門檻較溫和、天數較寬裕的 <strong class="font-semibold text-ink">「養氣試煉」</strong>（境界與成就完全相同）；連續型試煉若只差一天休息，也能在隔日結算後使用 <strong class="font-semibold text-ink">護心丹</strong> 溫柔接續。
+                </div>
+              </details>
+
+              <details id="faq-5" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q5</span>為什麼我在設定裡調整了「每日步數目標」，今天的目標沒有立刻改變？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  為了避免當天達標後又回頭調低目標，新目標固定於<strong class="font-semibold text-ink">下一個當地日曆日</strong>起生效。設定頁滑桿下方會提示生效日期，您也可以在當天拉回原數值並點 <strong class="font-semibold text-ink">「取消明日目標變更」</strong>。
+                </div>
+              </details>
+
+              <details id="faq-6" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q6</span>為什麼「山河圖」沒有自動幫我記錄足跡？背景記錄會很耗電嗎？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  為了保護隱私與電量，正式模式預設需在「山河圖」手動點擊 <strong class="font-semibold text-ink">「開始雲遊開圖」</strong> 才會啟動定位。免費版僅在前景記錄，切背景會自動暫停；啟封 <strong class="font-semibold text-ink">「太虛萬界圖」</strong> 後才支援背景與鎖屏常駐記錄（亦可於設定開啟「開啟 App 自動雲遊」）。持續在背景使用 GPS 確實會增加電量消耗，出門散步或旅行結束後，記得在山河圖點擊 <strong class="font-semibold text-ink">「停止」</strong>，或直接於鎖定畫面／動態島點擊紅色 <strong class="font-semibold text-ink">「結束」</strong>。
+                </div>
+              </details>
+
+              <details id="faq-7" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q7</span>剛買了「太虛萬界圖」，但剛剛正在進行的雲遊沒有出現動態島怎麼辦？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  在前景雲遊「進行中」購買啟封「太虛萬界圖」後，App 會自動銜接背景常駐記錄與動態島。若仍未看到即時動態，請先確認您的 iPhone 是否已開啟權限（系統 <strong class="font-semibold text-ink">「設定 ＞ 步行修仙 ＞ 即時動態」</strong>），以及裝置是否處於省電或關閉即時動態的狀態；若仍有異常，可先按一次 <strong class="font-semibold text-ink">「停止」</strong> 再重新點擊 <strong class="font-semibold text-ink">「開始雲遊開圖」</strong>。
+                </div>
+              </details>
+
+              <details id="faq-8" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q8</span>「育靈露」要去哪裡使用？為什麼在山河圖「地脈」頁面找不到按鈕？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  目前 <strong class="font-semibold text-ink">「育靈露」</strong> 的使用入口統一放在 <strong class="font-semibold text-ink">「行囊與煉丹」</strong> 內：請從首頁點「行囊與丹房」（或設定 ＞ 行囊與煉丹房），停留在 <strong class="font-semibold text-ink">「丹藥」</strong> 分區，點擊育靈露卡片的 <strong class="font-semibold text-ink">「選擇溫養目標」</strong>，就能選擇要對哪一座本命洞府（聚靈 +1 日）或前 15 塊溫養地塊（溫養 +2 日）施用。
+                </div>
+              </details>
+
+              <details id="faq-9" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q9</span>換新 iPhone 或重新安裝 App 後，修行紀錄與山河圖會不見嗎？怎麼安全移轉？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  由於 App 沒有帳號與開發者後端，<strong class="font-semibold text-ink">若未事前備份或開啟 iCloud 同步，刪除 App 將會遺失本機資料</strong>。換機前建議二擇一：
+                  <ol class="mt-2 list-decimal space-y-1.5 pl-5 marker:font-semibold marker:text-gold">
+                    <li>在舊機開啟 <strong class="font-semibold text-ink">「備份與 iCloud 同步 ＞ 啟用 iCloud 自動同步」</strong>（如需同步山河圖請一併開啟 <strong class="font-semibold text-ink">「同步山河圖迷霧與足跡」</strong>），並確認新舊機登入同一 Apple 帳號且開啟系統 <strong class="font-semibold text-ink">iCloud 鑰匙圈</strong>；</li>
+                    <li>或點擊 <strong class="font-semibold text-ink">「匯出加密單檔備份（.wcbak）」</strong>，自設至少 8 個字元密碼並存到「檔案」或電腦，在新機匯入解密還原。</li>
+                  </ol>
+                  <p class="mt-2">已購買的 <strong class="font-semibold text-ink">「太虛萬界圖」</strong> 只要登入同一 Apple 帳號，在新機點擊 <strong class="font-semibold text-ink">「恢復購買（Restore Purchases）」</strong> 即可立即取回。</p>
+                </div>
+              </details>
+
+              <details id="faq-10" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q10</span>點擊「重置全部修行資料」會刪除哪些東西？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  確認重置後，會清除手機本機的<strong class="font-semibold text-ink">全部修行紀錄、週報、道心札記、山河圖迷霧與洞天福地、自訂立繪以及所有本機備份檔</strong>，並將自動雲遊重設為關閉、重新回到新手引導畫面。它<strong class="font-semibold text-ink">不會</strong>刪除 Apple 健康內的原始步數，<strong class="font-semibold text-ink">不會</strong>刪除您個人 iCloud 中的雲端備份，也<strong class="font-semibold text-ink">不會</strong>影響已購買的「太虛萬界圖」資格。<span class="text-muted">（提醒：若原本開啟過每日 20:00 提醒，重置後可重新確認系統通知設定。）</span>
+                </div>
+              </details>
+
+              <details id="faq-11" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q11</span>把週報分享給 ChatGPT 或朋友，會洩露我的住址或健康隱私嗎？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  不會。週報與「山河雲遊卷軸」皆<strong class="font-semibold text-ink">不包含姓名、精確經緯度、街道門牌或 Apple 健康原始樣本</strong>，只會出現彙整後的步數、修為、行囊統計、行政區與勝境名稱，以及您親筆寫的「本週道心札記」。在您主動點擊分享或複製之前，資料絕不會送給任何 AI 服務；複製摘要與 Prompt 到剪貼簿的內容也僅限本機，並會在 <strong class="font-semibold text-ink">5 分鐘後自動失效</strong>。
+                </div>
+              </details>
+
+              <details id="faq-12" class="faq-item ink-card group rounded-2xl">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left">
+                  <span class="text-sm font-semibold text-ink sm:text-[15px]"><span class="mr-2 text-xs font-bold tracking-wider text-gold">Q12</span>遇到問題或想回饋建議，該怎麼聯絡？</span>
+                  <svg class="faq-chevron h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </summary>
+                <div class="border-t border-gold/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-muted">
+                  歡迎寄信至 <a href="mailto:teamlevelup.levelift@gmail.com" class="font-semibold text-gold underline decoration-gold/30 underline-offset-2 hover:text-ink">teamlevelup.levelift@gmail.com</a>，來信時可簡述您的 iPhone 機型、iOS 版本與 App 版本（目前為 <code>v1.1.0</code>），並避免附上個人健康截圖或敏感隱私資訊。如需詳閱完整中英文政策，也可隨時從 <strong class="font-semibold text-ink">「設定 ＞ 修行與資料 ＞ 隱私與服務條款」</strong> 或以下網址造訪：
+                  <ul class="mt-2 space-y-1 pl-4 list-disc marker:text-gold">
+                    <li>隱私權政策：<a href="https://johnke64.github.io/walkingcultivation-privacy/" target="_blank" rel="noopener noreferrer" class="text-gold underline decoration-gold/30 underline-offset-2 hover:text-ink">https://johnke64.github.io/walkingcultivation-privacy/</a></li>
+                    <li>服務條款：<a href="https://johnke64.github.io/walkingcultivation-terms/" target="_blank" rel="noopener noreferrer" class="text-gold underline decoration-gold/30 underline-offset-2 hover:text-ink">https://johnke64.github.io/walkingcultivation-terms/</a></li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- 溫雅結語 -->
+          <div class="ink-card rounded-3xl px-6 py-8 text-center shadow-soft">
+            <p class="text-base font-medium leading-relaxed text-ink">
+              感謝您以日常步履相伴。願每一步都踏實從容，願山河與歲月溫柔待您。
+            </p>
+            <p class="mt-2 text-xs tracking-widest text-gold">《步行修仙》官方使用手冊 · 對應 App v1.1.0</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       Footer（沿用官網三欄式版型）
+       =================================================================== -->
+  <footer class="border-t border-gold/15 bg-paper-light/80 px-5 py-14 sm:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <span class="seal-stamp h-7 w-7 rounded text-xs" aria-hidden="true">修</span>
+            <span class="text-base font-semibold tracking-wider text-ink">步行修仙</span>
+          </div>
+          <p class="mt-3 text-sm tracking-widest text-gold">以步為修，以日為功。</p>
+          <p class="mt-3 max-w-xs text-xs leading-relaxed text-muted">
+            離線優先的 iOS 遊戲化步行養成應用，讓日常的每一步都能累積成真實而溫柔的進步。
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-semibold tracking-widest text-ink">下載與支援</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li><a href="index.html" class="transition-colors hover:text-ink">官方網站</a></li>
+            <li><a href="manual.html" class="font-medium text-ink transition-colors hover:text-gold">官方使用手冊</a></li>
+            <li><a href="index.html#download" class="transition-colors hover:text-ink">App Store 下載</a></li>
+            <li><a href="mailto:teamlevelup.levelift@gmail.com" class="transition-colors hover:text-ink">聯絡我們 / 問題回報</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-semibold tracking-widest text-ink">法務與隱私</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li>
+              <a
+                href="https://johnke64.github.io/walkingcultivation-privacy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 transition-colors hover:text-ink"
+              >
+                隱私權政策（Privacy Policy）
+                <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://johnke64.github.io/walkingcultivation-terms/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 transition-colors hover:text-ink"
+              >
+                服務條款（Terms of Service）
+                <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-gold/10 pt-6 text-xs leading-relaxed text-muted sm:flex sm:items-center sm:justify-between">
+        <p>© 2026 步行修仙（Walking Cultivation）. All rights reserved.</p>
+        <p class="mt-2 sm:mt-0">Apple、App Store、iPhone、Apple Watch 與 Apple 健康為 Apple Inc. 的註冊商標。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右下角回到頂端按鈕 -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="回到頂端"
+    class="pointer-events-none fixed bottom-6 right-5 z-40 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-gold/25 bg-white/90 text-ink opacity-0 shadow-soft backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/50 hover:text-gold"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- 互動腳本：手機選單、左側目錄高亮、關鍵字快速搜尋、FAQ 全展收、回到頂端 -->
+  <script>
+    (function () {
+      // 1. 手機版選單
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (btn && menu) {
+        function setMenuOpen(isOpen) {
+          menu.classList.toggle('hidden', !isOpen);
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+          btn.setAttribute('aria-expanded', String(isOpen));
+          btn.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
+        }
+        btn.addEventListener('click', function () {
+          setMenuOpen(btn.getAttribute('aria-expanded') !== 'true');
+        });
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () { setMenuOpen(false); });
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth >= 768) setMenuOpen(false);
+        });
+      }
+
+      // 手機版目錄點擊後自動收合
+      const tocMobile = document.getElementById('toc-mobile');
+      if (tocMobile) {
+        tocMobile.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { tocMobile.removeAttribute('open'); });
+        });
+      }
+
+      // 2. 桌機左側目錄捲動高亮
+      const tocLinks = Array.from(document.querySelectorAll('#sidebar-toc .toc-link'));
+      const chapters = Array.from(document.querySelectorAll('section.chapter-section'));
+      if ('IntersectionObserver' in window && tocLinks.length && chapters.length) {
+        const linkMap = new Map();
+        tocLinks.forEach(function (link) {
+          linkMap.set(link.getAttribute('href').slice(1), link);
+        });
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach(function (l) { l.classList.remove('is-active'); });
+              const active = linkMap.get(entry.target.id);
+              if (active) active.classList.add('is-active');
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+        chapters.forEach(function (ch) { observer.observe(ch); });
+      }
+
+      // 3. FAQ 全部展開／全部收合
+      const faqItems = Array.from(document.querySelectorAll('#faq-list details.faq-item'));
+      const expandBtn = document.getElementById('faq-expand-all');
+      const collapseBtn = document.getElementById('faq-collapse-all');
+      if (expandBtn) {
+        expandBtn.addEventListener('click', function () {
+          faqItems.forEach(function (d) { d.open = true; });
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          faqItems.forEach(function (d) { d.open = false; });
+        });
+      }
+
+      // 4. 關鍵字快速搜尋（章節 + FAQ）
+      const searchInput = document.getElementById('manual-search-input');
+      const searchClear = document.getElementById('manual-search-clear');
+      const searchResults = document.getElementById('manual-search-results');
+
+      if (searchInput && searchResults && searchClear) {
+        const searchIndex = [];
+        chapters.forEach(function (ch) {
+          const titleEl = ch.querySelector('h2');
+          const badgeEl = ch.querySelector('.chapter-badge');
+          if (!titleEl) return;
+          searchIndex.push({
+            id: ch.id,
+            label: '第 ' + (badgeEl ? badgeEl.textContent.trim() : '') + ' 章',
+            title: titleEl.textContent.trim(),
+            text: ch.textContent.replace(/\s+/g, ' ').trim(),
+            isFaq: false,
+          });
+        });
+        faqItems.forEach(function (faq) {
+          const summaryEl = faq.querySelector('summary');
+          if (!summaryEl) return;
+          searchIndex.push({
+            id: faq.id,
+            label: 'FAQ',
+            title: summaryEl.textContent.replace(/\s+/g, ' ').trim(),
+            text: faq.textContent.replace(/\s+/g, ' ').trim(),
+            isFaq: true,
+          });
+        });
+
+        function buildSnippet(text, query) {
+          const lower = text.toLowerCase();
+          const idx = lower.indexOf(query.toLowerCase());
+          if (idx === -1) return text.slice(0, 68) + (text.length > 68 ? '…' : '');
+          const start = Math.max(0, idx - 22);
+          const end = Math.min(text.length, idx + query.length + 46);
+          return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+        }
+
+        function escapeHTML(str) {
+          return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function runSearch() {
+          const q = searchInput.value.trim();
+          searchClear.classList.toggle('hidden', q.length === 0);
+          if (!q) {
+            searchResults.classList.add('hidden');
+            searchResults.innerHTML = '';
+            return;
+          }
+          const lowerQ = q.toLowerCase();
+          const matches = searchIndex.filter(function (item) {
+            return item.title.toLowerCase().includes(lowerQ) || item.text.toLowerCase().includes(lowerQ);
+          }).slice(0, 8);
+
+          searchResults.classList.remove('hidden');
+          if (!matches.length) {
+            searchResults.innerHTML = '<div class="px-3 py-2 text-sm text-muted">找不到與「' + escapeHTML(q) + '」相符的章節或常見問題。</div>';
+            return;
+          }
+          const html = matches.map(function (m) {
+            const snippet = escapeHTML(buildSnippet(m.text, q));
+            const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            const highlighted = snippet.replace(re, '<mark class="rounded bg-gold/20 px-0.5 text-ink">$1</mark>');
+            return '<a href="#' + m.id + '" data-target="' + m.id + '" data-faq="' + (m.isFaq ? '1' : '0') + '" class="search-hit block rounded-xl px-3 py-2.5 transition-colors hover:bg-gold/10">' +
+              '<div class="flex items-center gap-2">' +
+              '<span class="rounded bg-gold/12 px-1.5 py-0.5 text-[10px] font-bold text-gold">' + escapeHTML(m.label) + '</span>' +
+              '<span class="text-sm font-semibold text-ink">' + escapeHTML(m.title) + '</span>' +
+              '</div>' +
+              '<p class="mt-1 text-xs leading-relaxed text-muted">' + highlighted + '</p>' +
+              '</a>';
+          }).join('');
+          searchResults.innerHTML = html;
+
+          searchResults.querySelectorAll('.search-hit').forEach(function (link) {
+            link.addEventListener('click', function () {
+              if (link.getAttribute('data-faq') === '1') {
+                const targetFaq = document.getElementById(link.getAttribute('data-target'));
+                if (targetFaq) targetFaq.open = true;
+              }
+            });
+          });
+        }
+
+        searchInput.addEventListener('input', runSearch);
+        searchClear.addEventListener('click', function () {
+          searchInput.value = '';
+          runSearch();
+          searchInput.focus();
+        });
+      }
+
+      // 5. 回到頂端按鈕
+      const backBtn = document.getElementById('back-to-top');
+      if (backBtn) {
+        function toggleBackBtn() {
+          const show = window.scrollY > 420;
+          backBtn.classList.toggle('opacity-0', !show);
+          backBtn.classList.toggle('pointer-events-none', !show);
+          backBtn.classList.toggle('translate-y-3', !show);
+        }
+        window.addEventListener('scroll', toggleBackBtn, { passive: true });
+        backBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        toggleBackBtn();
+      }
+    })();
+  </script>
+</body>
+</html>
