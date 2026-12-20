@@ -220,21 +220,6 @@
       background: rgba(255, 255, 255, 0.88);
     }
 
-    /* App Store 官方風格按鈕 Hover */
-    .app-store-badge {
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 200ms ease,
-                  opacity 200ms ease;
-    }
-    .app-store-badge:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(17, 24, 39, 0.20);
-      opacity: 0.94;
-    }
-    .app-store-badge:active {
-      transform: translateY(0);
-    }
-
     /* 水墨小印章 */
     .seal-stamp {
       display: inline-flex;
@@ -349,34 +334,31 @@
             每一步都是修為！突破境界、點亮山河地圖，不知不覺愛上走路。
           </p>
 
-          <!-- CTA 按鈕區：Apple 官方規範比例徽章 + 輔助行動按鈕 -->
+          <!-- CTA 按鈕區：正式上架後可改用 Apple 官方 Marketing Tools 下載之徽章圖片並連結至 App Store 頁面 -->
           <div class="mt-9 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center lg:justify-start">
-            <!-- TODO: 將 href 替換為正式 App Store 下載網址，例如 https://apps.apple.com/tw/app/idXXXXXXXXX -->
             <a
               href="#download"
-              class="app-store-badge inline-flex items-center rounded-[11px] bg-black focus:outline-none focus:ring-2 focus:ring-gold/50 focus:ring-offset-2 focus:ring-offset-paper"
-              aria-label="Download on the App Store — 免費下載《步行修仙》"
+              class="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-paper-light shadow-sm transition-all hover:-translate-y-0.5 hover:bg-ink-deep hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gold/50 focus:ring-offset-2 focus:ring-offset-paper"
             >
-              <!-- 符合 Apple 比例（168:50 ≈ 3.36:1）之標準黑底白字 App Store 徽章 SVG -->
-              <svg width="174" height="52" viewBox="0 0 180 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Download on the App Store">
-                <rect x="0.75" y="0.75" width="178.5" height="52.5" rx="9.5" fill="#000000" stroke="#A6A6A6" stroke-width="1.2"/>
-                <g fill="#FFFFFF" transform="translate(15, 11)">
-                  <path d="M24.22 16.58c-.04-3.75 3.06-5.57 3.2-5.66-1.75-2.56-4.47-2.91-5.44-2.95-2.3-.24-4.51 1.37-5.68 1.37-1.19 0-3-1.34-4.95-1.3-2.52.04-4.87 1.48-6.16 3.74-2.66 4.6-.68 11.4 1.88 15.13 1.27 1.83 2.77 3.88 4.73 3.8 1.91-.08 2.63-1.22 4.94-1.22 2.3 0 2.97 1.22 4.96 1.18 2.05-.04 3.35-1.85 4.59-3.69 1.47-2.12 2.07-4.19 2.09-4.3-.05-.02-4.11-1.58-4.16-6.1ZM20.52 5.45c1.04-1.27 1.75-3.03 1.56-4.8-1.5.06-3.34 1.01-4.42 2.27-.96 1.11-1.81 2.92-1.58 4.64 1.68.13 3.4-.85 4.44-2.11Z"/>
-                </g>
-                <text x="53" y="21" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="500" letter-spacing="0.25">Download on the</text>
-                <text x="52" y="39.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="20.5" font-weight="600" letter-spacing="-0.35">App Store</text>
-              </svg>
+              即將登上 App Store
             </a>
 
             <a
               href="#features"
-              class="inline-flex h-[52px] items-center justify-center gap-1.5 rounded-[11px] border border-gold/25 bg-white/75 px-5 text-sm font-semibold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white"
+              class="inline-flex h-[52px] items-center justify-center gap-1.5 rounded-full border border-gold/25 bg-white/75 px-5 text-sm font-semibold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white"
             >
-              免費下載，踏上仙途
+              瀏覽核心特色
               <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
+            </a>
+
+            <a
+              href="manual.html"
+              class="inline-flex h-[52px] items-center justify-center rounded-full border border-gold/20 bg-white/55 px-5 text-sm font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-gold/40 hover:bg-white hover:text-ink"
+            >
+              閱讀使用手冊
             </a>
           </div>
 
@@ -742,7 +724,7 @@
               </svg>
             </summary>
             <div class="border-t border-gold/10 px-6 pb-6 pt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
-              <strong class="font-semibold text-ink">放心，不倒扣也不會白走！</strong>我們採用「無懲罰設計」，休息日不會扣修為、也不會掉境界，讓你零壓力維持習慣；就算好幾天沒開 App，重新打開時系統會自動向 Apple 健康對帳補算步數，一步都不浪費。（山河圖定位探索則僅於你手動開啟雲遊時紀錄，兼顧省電與隱私。）
+              <strong class="font-semibold text-ink">放心，不倒扣也不會白走！</strong>我們採用「無懲罰設計」，休息日不會扣修為、也不會掉境界，讓你零壓力維持習慣；就算好幾天沒開 App，重新打開時系統會自動向 Apple 健康對帳補算步數，一步都不浪費。（山河圖定位探索則僅於你手動開啟雲遊時紀錄，兼顧省電與隱私；持續在背景使用 GPS 定位會增加電池電量消耗。）
             </div>
           </details>
         </div>
@@ -762,23 +744,26 @@
           支援 iOS 18.0 以上 iPhone · 無廣告、無帳號、無自動續費訂閱。
         </p>
 
-        <div class="mt-8 flex flex-col items-center justify-center gap-4">
-          <!-- TODO: 將 href 替換為正式 App Store 下載網址，例如 https://apps.apple.com/tw/app/idXXXXXXXXX -->
-          <a
-            href="#"
-            class="app-store-badge inline-flex items-center rounded-[11px] bg-black focus:outline-none focus:ring-2 focus:ring-gold/50 focus:ring-offset-2 focus:ring-offset-paper"
-            aria-label="前往 App Store 免費下載《步行修仙》"
-          >
-            <svg width="186" height="56" viewBox="0 0 180 54" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Download on the App Store">
-              <rect x="0.75" y="0.75" width="178.5" height="52.5" rx="9.5" fill="#000000" stroke="#A6A6A6" stroke-width="1.2"/>
-              <g fill="#FFFFFF" transform="translate(15, 11)">
-                <path d="M24.22 16.58c-.04-3.75 3.06-5.57 3.2-5.66-1.75-2.56-4.47-2.91-5.44-2.95-2.3-.24-4.51 1.37-5.68 1.37-1.19 0-3-1.34-4.95-1.3-2.52.04-4.87 1.48-6.16 3.74-2.66 4.6-.68 11.4 1.88 15.13 1.27 1.83 2.77 3.88 4.73 3.8 1.91-.08 2.63-1.22 4.94-1.22 2.3 0 2.97 1.22 4.96 1.18 2.05-.04 3.35-1.85 4.59-3.69 1.47-2.12 2.07-4.19 2.09-4.3-.05-.02-4.11-1.58-4.16-6.1ZM20.52 5.45c1.04-1.27 1.75-3.03 1.56-4.8-1.5.06-3.34 1.01-4.42 2.27-.96 1.11-1.81 2.92-1.58 4.64 1.68.13 3.4-.85 4.44-2.11Z"/>
-              </g>
-              <text x="53" y="21" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="500" letter-spacing="0.25">Download on the</text>
-              <text x="52" y="39.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="20.5" font-weight="600" letter-spacing="-0.35">App Store</text>
-            </svg>
-          </a>
-          <span class="text-xs text-muted">前往 App Store 免費下載（目前為連結佔位，上線後請替換）</span>
+        <!-- 正式上架後可改用 Apple 官方 Marketing Tools 下載之徽章圖片並連結至 App Store 頁面 -->
+        <div class="mt-8 flex flex-col items-center justify-center gap-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/80 px-5 py-2.5 text-sm font-semibold text-gold shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-cinnabar" aria-hidden="true"></span>
+            App Store 審核上架中 · 支援 iOS 18.0+ iPhone
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="manual.html"
+              class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper-light shadow-sm transition-all hover:-translate-y-0.5 hover:bg-ink-deep hover:shadow-md"
+            >
+              閱讀官方使用手冊
+            </a>
+            <a
+              href="mailto:teamlevelup.levelift@gmail.com"
+              class="inline-flex items-center justify-center rounded-full border border-gold/25 bg-white/80 px-6 py-3 text-sm font-semibold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold/45 hover:bg-white"
+            >
+              聯絡開發者
+            </a>
+          </div>
         </div>
       </div>
     </section>
